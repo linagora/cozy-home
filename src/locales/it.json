@@ -612,6 +612,9 @@
       "light": "Tema chiaro",
       "dark": "Tema scuro",
       "auto": "Tema di sistema"
-    }
+    },
+    "open_dialog": "Personalizza",
+    "dialog_title": "Personalizzazione",
+    "remove_custom": "Rimuovi lo sfondo importato"
   }
 }

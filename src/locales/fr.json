@@ -612,6 +612,9 @@
       "light": "Thème clair",
       "dark": "Thème sombre",
       "auto": "Thème du système"
-    }
+    },
+    "open_dialog": "Personnaliser",
+    "dialog_title": "Personnalisation",
+    "remove_custom": "Supprimer le fond d’écran importé"
   }
 }

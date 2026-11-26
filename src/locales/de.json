@@ -612,6 +612,9 @@
       "light": "Helles Design",
       "dark": "Dunkles Design",
       "auto": "Systemdesign"
-    }
+    },
+    "open_dialog": "Personalisieren",
+    "dialog_title": "Personalisierung",
+    "remove_custom": "Importiertes Hintergrundbild entfernen"
   }
 }
