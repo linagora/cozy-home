@@ -19,7 +19,9 @@ const ShortcutEditModal = ({ file, shortcutInfos, onClose }) => {
   const { data: shortcutData } = shortcutInfos
 
   const onSave = async (makedFileName, makedURL) => {
-    if (!isValidShortcutUrl(makedURL)) {
+    const isUrlChanged = makedURL !== shortcutData?.url
+    // An unchanged URL is kept as is, even if it was not typed in this dialog
+    if (isUrlChanged && !isValidShortcutUrl(makedURL)) {
       throw new Error(`Invalid shortcut URL: ${makedURL}`)
     }
 
@@ -28,16 +30,17 @@ const ShortcutEditModal = ({ file, shortcutInfos, onClose }) => {
 
     // Update the existing file instead of re-creating it, so that it keeps its
     // id, and thus its position in the Home grid or in its folder, as well as
-    // its parent directory.
-    if (makedURL !== shortcutData?.url) {
-      await files.updateFile(makeShortcutFileContent(makedURL), {
-        fileId,
-        name: file.name,
-        contentType: SHORTCUT_MIME_TYPE
-      })
-    }
+    // its parent directory. Rename first: if the name is already taken,
+    // nothing has changed yet. Overwriting the content keeps the name.
     if (makedFileName !== file.name) {
       await files.updateAttributes(fileId, { name: makedFileName })
+    }
+    if (isUrlChanged) {
+      await files.updateFile(makeShortcutFileContent(makedURL), {
+        fileId,
+        name: makedFileName,
+        contentType: SHORTCUT_MIME_TYPE
+      })
     }
 
     // The tile reads its URL from this cached query: refresh it. The
