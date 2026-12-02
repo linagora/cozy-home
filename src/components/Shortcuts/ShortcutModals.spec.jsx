@@ -126,6 +126,30 @@ describe('ShortcutEditModal', () => {
     expect(client.files.updateFile).not.toHaveBeenCalled()
   })
 
+  it('refreshes the shortcut when the URL change fails after the rename', async () => {
+    const client = makeClient()
+    client.files.updateFile.mockRejectedValue(new Error('403 Forbidden'))
+    useClient.mockReturnValue(client)
+    render(
+      <ShortcutEditModal
+        file={file}
+        shortcutInfos={shortcutInfos}
+        onClose={jest.fn()}
+      />
+    )
+
+    await expect(
+      mockOnSave('ShA2.url', 'https://sha2.example.com')
+    ).rejects.toThrow('403')
+    expect(client.files.updateAttributes).toHaveBeenCalledWith('shortcut-id', {
+      name: 'ShA2.url'
+    })
+    expect(client.query).toHaveBeenCalledWith(expect.anything(), {
+      as: 'io.cozy.files.shortcuts/shortcut-id',
+      singleDocData: true
+    })
+  })
+
   it('renames a shortcut whose existing URL holds a space', async () => {
     const client = makeClient()
     useClient.mockReturnValue(client)
