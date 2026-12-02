@@ -94,7 +94,6 @@
     "@types/react": "18.0.17",
     "@types/react-dom": "18.0.6",
     "@welldone-software/why-did-you-render": "8.0.3",
-    "babel-preset-cozy-app": "2.0.2",
     "bundlemon": "3.1.0",
     "core-js": "^3.50.0",
     "cozy-app-publish": "^0.45.2",
