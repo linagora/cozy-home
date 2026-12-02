@@ -84,7 +84,7 @@
     "twake-i18n": "^0.7.0"
   },
   "devDependencies": {
-    "@rsbuild/core": "^1.5.15",
+    "@rsbuild/core": "~2.2.14",
     "@swc-contrib/mut-cjs-exports": "^14.7.0",
     "@swc/core": "^1.15.18",
     "@swc/jest": "^0.2.39",
@@ -96,6 +96,7 @@
     "@welldone-software/why-did-you-render": "8.0.3",
     "babel-preset-cozy-app": "2.0.2",
     "bundlemon": "3.1.0",
+    "core-js": "^3.50.0",
     "cozy-app-publish": "^0.45.2",
     "git-directory-deploy": "1.5.1",
     "identity-obj-proxy": "^3.0.0",
@@ -107,7 +108,7 @@
     "npm-run-all": "4.1.5",
     "react-hot-loader": "^4.13.0",
     "remark-preset-lint-recommended": "5.0.0",
-    "rsbuild-config-cozy-app": "^0.8.0",
+    "rsbuild-config-cozy-app": "^0.10.0",
     "rslint-config-cozy-app": "^0.2.0",
     "rstack": "0.8.5",
     "stylint": "2.0.0",
