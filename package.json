@@ -51,7 +51,6 @@
     "cozy-keys-lib": "^7.1.2",
     "cozy-logger": "^1.18.1",
     "cozy-minilog": "^3.10.1",
-    "cozy-pouch-link": "^60.40.0",
     "cozy-realtime": "^5.9.2",
     "cozy-search": "^3.0.1",
     "cozy-sharing": "39.0.1",
