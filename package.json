@@ -81,7 +81,6 @@
     "redux-thunk": "2.3.0",
     "reselect": "^4.1.8",
     "rooks": "7.14.1",
-    "terser-webpack-plugin": "1.4.4",
     "twake-i18n": "^0.7.0"
   },
   "devDependencies": {
