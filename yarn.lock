@@ -6778,14 +6778,14 @@ __metadata:
   linkType: hard
 
 "ajv@npm:^6.1.0":
-  version: 6.12.2
-  resolution: "ajv@npm:6.12.2"
+  version: 6.15.0
+  resolution: "ajv@npm:6.15.0"
   dependencies:
     fast-deep-equal: "npm:^3.1.1"
     fast-json-stable-stringify: "npm:^2.0.0"
     json-schema-traverse: "npm:^0.4.1"
     uri-js: "npm:^4.2.2"
-  checksum: 10c0/66c945316189c1d959c1df9f4ee488d6e16b195accde7dcbec1d5455230a8a367fa2664f0299824bf60c87e8a417192b6088e69a4c2728f03077c13932fc5c1a
+  checksum: 10c0/67966499dd272ecde1c2e467084411132891523d057487587879d39ac04207f4351b7b2324c83198013967fbfa632c1612adc960114a30770fbe07a0773b32c2
   languageName: node
   linkType: hard
 
