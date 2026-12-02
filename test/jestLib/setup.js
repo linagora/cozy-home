@@ -27,7 +27,6 @@ jest.mock('cozy-dataproxy-lib', () => ({
 
 jest.mock('cozy-search', () => ({
   SearchDialog: () => <div>SearchDialog</div>,
-  AssistantDialog: () => <div>AssistantDialog</div>,
   AssistantDesktop: () => <div>AssistantDesktop</div>,
   AssistantMobile: () => <div>AssistantMobile</div>
 }))
