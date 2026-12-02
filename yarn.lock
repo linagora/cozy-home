@@ -8620,9 +8620,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cozy-dataproxy-lib@npm:^4.15.3":
-  version: 4.15.3
-  resolution: "cozy-dataproxy-lib@npm:4.15.3"
+"cozy-dataproxy-lib@npm:^4.15.9":
+  version: 4.15.11
+  resolution: "cozy-dataproxy-lib@npm:4.15.11"
   dependencies:
     comlink: "npm:4.4.1"
     flexsearch: "npm:0.7.43"
@@ -8639,7 +8639,10 @@ __metadata:
     react: ">=16.12.0"
     react-dom: ">=16.12.0"
     react-router-dom: ^6.28.0
-  checksum: 10c0/2a94653cb0155d8c7ec772eceaa7bc3081c36f4dc1c4b708d9dfcdcd740bc76e2327eeb1989207ef8f698edf4ce4b9f65ff725084efda4ae062f684e76fc4e37
+  peerDependenciesMeta:
+    cozy-pouch-link:
+      optional: true
+  checksum: 10c0/97e461137088852ac4ad35abbcfa01945688e1605c728bc3cee35ac25a53b44a63edd7712ee20d1440d6c0cf691a76303d1d9d86efa401a9ce56234bdd3394f4
   languageName: node
   linkType: hard
 
@@ -8775,7 +8778,7 @@ __metadata:
     cozy-app-publish: "npm:^0.45.2"
     cozy-bar: "npm:^37.0.5"
     cozy-client: "npm:^60.40.0"
-    cozy-dataproxy-lib: "npm:^4.15.3"
+    cozy-dataproxy-lib: "npm:^4.15.9"
     cozy-device-helper: "npm:^4.0.3"
     cozy-devtools: "npm:^4.0.0"
     cozy-doctypes: "npm:^1.99.1"
