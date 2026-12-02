@@ -48,7 +48,7 @@
     "cozy-harvest-lib": "^39.2.4",
     "cozy-intent": "^2.31.1",
     "cozy-interapp": "^0.21.0",
-    "cozy-keys-lib": "^7.1.0",
+    "cozy-keys-lib": "^7.1.2",
     "cozy-logger": "^1.18.1",
     "cozy-minilog": "^3.10.1",
     "cozy-pouch-link": "^60.40.0",
