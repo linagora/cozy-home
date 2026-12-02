@@ -32,19 +32,25 @@ const ShortcutEditModal = ({ file, shortcutInfos, onClose }) => {
     // id, and thus its position in the Home grid or in its folder, as well as
     // its parent directory. Rename first: if the name is already taken,
     // nothing has changed yet. Overwriting the content keeps the name.
-    if (makedFileName !== file.name) {
-      await files.updateAttributes(fileId, { name: makedFileName })
+    try {
+      if (makedFileName !== file.name) {
+        await files.updateAttributes(fileId, { name: makedFileName })
+      }
+      if (isUrlChanged) {
+        await files.updateFile(makeShortcutFileContent(makedURL), {
+          fileId,
+          name: makedFileName,
+          contentType: SHORTCUT_MIME_TYPE
+        })
+      }
+    } finally {
+      // The tile and this dialog read the name and the URL from this cached
+      // query: refresh it, even when only the rename went through.
+      await refreshShortcut(fileId)
     }
-    if (isUrlChanged) {
-      await files.updateFile(makeShortcutFileContent(makedURL), {
-        fileId,
-        name: makedFileName,
-        contentType: SHORTCUT_MIME_TYPE
-      })
-    }
+  }
 
-    // The tile reads its URL from this cached query: refresh it. The
-    // shortcut is saved at this point, so do not report a failure here.
+  const refreshShortcut = async fileId => {
     try {
       await client.query(Q(SHORTCUTS_DOCTYPE).getById(fileId), {
         as: `${SHORTCUTS_DOCTYPE}/${fileId}`,
