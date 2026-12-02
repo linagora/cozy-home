@@ -18740,11 +18740,11 @@ __metadata:
   linkType: hard
 
 "simple-git@npm:^1.85.0":
-  version: 1.131.0
-  resolution: "simple-git@npm:1.131.0"
+  version: 1.132.0
+  resolution: "simple-git@npm:1.132.0"
   dependencies:
     debug: "npm:^4.0.1"
-  checksum: 10c0/a5160606f5726c780bda429fd0b13b6e5665298b69b26e90256645362cb124dff2f801934a415f6573f0622537087a91af6d8c8ea835f50084cc29402b46e43b
+  checksum: 10c0/3a948ab7a33aa324d01306b58ad6274f80c29b895efd7500f6004afb4c8d3c7bda7d99702db73795d4fe95969e93efe7605e778c5eeddad2c5132683f37c473a
   languageName: node
   linkType: hard
 
