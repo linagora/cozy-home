@@ -90,6 +90,7 @@ const App = () => {
   const showAssistantForMobile = isFlagshipApp()
     ? flag('cozy.searchbar.enabled-for-flagship')
     : flag('cozy.searchbar.enabled') && isMobile
+  const isStackSearchEnabled = flag('cozy.search.stack.enabled')
 
   if (
     !didInit &&
@@ -154,7 +155,14 @@ const App = () => {
                       />
                     }
                   >
-                    <Route path="search" element={<SearchDialog />} />
+                    <Route
+                      path="search"
+                      element={
+                        <SearchDialog
+                          searchOptions={{ stackSearch: isStackSearchEnabled }}
+                        />
+                      }
+                    />
 
                     <Route path=":konnectorSlug/*" element={<Konnector />} />
 
