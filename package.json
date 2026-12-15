@@ -5,7 +5,7 @@
   "scripts": {
     "tx": "tx pull --all || true",
     "posttx": "./scripts/check-locales.sh",
-    "lint": "yarn lint:js && yarn lint:fmt && yarn lint:styles && yarn typecheck",
+    "lint": "rs lint src test && rs fmt --check '{src,test}/**/*.{js,jsx,ts,tsx}' && stylint src/styles --config ./.stylintrc && tsc",
     "lint:js": "rs lint src test",
     "lint:fmt": "rs fmt --check '{src,test}/**/*.{js,jsx,ts,tsx}'",
     "fmt": "rs fmt '{src,test}/**/*.{js,jsx,ts,tsx}'",
