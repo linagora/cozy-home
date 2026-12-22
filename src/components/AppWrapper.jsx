@@ -21,6 +21,7 @@ import schema from '../schema'
 import { ConditionalWrapper } from './ConditionalWrapper'
 import { CozyLibsProviders } from './CozyLibsProviders'
 import { SectionsProvider } from './Sections/SectionsContext'
+import { TwakeThemeProvider } from './TwakeThemeProvider'
 
 import { WallPaperProvider } from '@/hooks/useWallpaperContext'
 import configureStore from '@/store/configureStore'
@@ -117,20 +118,22 @@ const AppWrapper = ({ children }) => {
             <DataProxyProvider>
               <WallPaperProvider>
                 <div className="u-flex u-flex-column u-w-100 u-miw-100 u-flex-items-center">
-                  <ReduxProvider store={store}>
-                    <ConditionalWrapper
-                      condition={persistor}
-                      wrapper={children => (
-                        <PersistGate loading={null} persistor={persistor}>
+                  <TwakeThemeProvider>
+                    <ReduxProvider store={store}>
+                      <ConditionalWrapper
+                        condition={persistor}
+                        wrapper={children => (
+                          <PersistGate loading={null} persistor={persistor}>
+                            {children}
+                          </PersistGate>
+                        )}
+                      >
+                        <Inner lang={lang} context={context}>
                           {children}
-                        </PersistGate>
-                      )}
-                    >
-                      <Inner lang={lang} context={context}>
-                        {children}
-                      </Inner>
-                    </ConditionalWrapper>
-                  </ReduxProvider>
+                        </Inner>
+                      </ConditionalWrapper>
+                    </ReduxProvider>
+                  </TwakeThemeProvider>
                 </div>
               </WallPaperProvider>
             </DataProxyProvider>

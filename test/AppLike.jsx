@@ -12,6 +12,7 @@ import enLocale from '../src/locales/en.json'
 
 import { BackupDataProvider } from '@/components/BackupNotification/useBackupData'
 import { CozyLibsProviders } from '@/components/CozyLibsProviders'
+import { TwakeThemeProvider } from '@/components/TwakeThemeProvider'
 
 const fakeDefaultReduxState = {
   apps: [{ slug: 'drive', links: { related: '' } }],
@@ -53,7 +54,9 @@ class AppLike extends React.Component {
           <SharingContext.Provider value={mockSharingContextValue}>
             <ReduxProvider store={this.props.store || defaultClient.store}>
               <I18n dictRequire={() => enLocale} lang="en">
-                <BackupDataProvider>{this.props.children}</BackupDataProvider>
+                <TwakeThemeProvider>
+                  <BackupDataProvider>{this.props.children}</BackupDataProvider>
+                </TwakeThemeProvider>
               </I18n>
             </ReduxProvider>
           </SharingContext.Provider>
