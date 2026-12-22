@@ -9,6 +9,7 @@ import React, {
   useState
 } from 'react'
 
+import { useBreakpoints } from '@linagora/twake-mui'
 import {
   QueryDefinition,
   useAppsInMaintenance,
@@ -24,7 +25,6 @@ import {
   IOCozyTrigger,
   QueryState
 } from 'cozy-client/types/types'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
 import { useI18n } from 'twake-i18n'
 
 import { formatServicesSections } from './lib/formatServicesSections'

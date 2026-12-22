@@ -2,11 +2,12 @@ import cx from 'classnames'
 import React from 'react'
 
 import { Dots, Icon } from '@linagora/twake-icons'
-import ActionsMenu from 'cozy-ui/transpiled/react/ActionsMenu'
-import Button from 'cozy-ui/transpiled/react/Buttons'
-import Divider from 'cozy-ui/transpiled/react/MuiCozyTheme/Divider'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
+import {
+  ActionsMenu,
+  Button,
+  useBreakpoints,
+  type ActionDocument
+} from '@linagora/twake-mui'
 import { useI18n } from 'twake-i18n'
 
 import { actions } from '@/components/Sections/SectionActions'
@@ -15,6 +16,7 @@ import {
   SectionHeaderProps
 } from '@/components/Sections/SectionsTypes'
 import { computeGroupMode } from '@/components/Sections/utils'
+import { TitledDivider } from '@/components/TitledDivider'
 
 export const SectionHeader = ({
   section,
@@ -37,9 +39,9 @@ export const SectionHeader = ({
             <div className="u-ellipsis u-mr-half">{section?.name}</div>
           )
         ) : (
-          <Divider className="u-mv-0 u-flex-grow-1" variant="subtitle2">
+          <TitledDivider className="u-mv-0 u-flex-grow-1">
             {section?.name}
-          </Divider>
+          </TitledDivider>
         )}
 
         {!isCategory && section && (
@@ -49,31 +51,30 @@ export const SectionHeader = ({
               ['u-p-0']: isGroupMode,
               ['u-h-auto']: isGroupMode
             })}
-            label={<Icon icon={Dots} color="var(--secondaryColor)" />}
             onClick={toggleMenu}
             ref={anchorRef}
             variant="text"
-          />
+          >
+            <Icon icon={Dots} color="var(--secondaryColor)" />
+          </Button>
         )}
       </div>
 
       {section && (
-        <CozyTheme>
+        <>
           <ActionsMenu
-            /*
-          // @ts-expect-error ActionsMenu not correctly typed */
             actions={actions}
             anchorOrigin={{
               horizontal: 'right',
               vertical: 'bottom'
             }}
             autoClose
-            docs={[section]}
+            docs={[section as unknown as ActionDocument]}
             onClose={toggleMenu}
             open={menuState}
             ref={anchorRef}
           />
-        </CozyTheme>
+        </>
       )}
     </>
   )

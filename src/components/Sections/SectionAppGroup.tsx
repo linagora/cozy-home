@@ -1,11 +1,9 @@
 import cx from 'classnames'
 import React from 'react'
 
+import { Grid, Typography, nameToColor } from '@linagora/twake-mui'
 import { models } from 'cozy-client'
 import type { IOCozyFile, IOCozyKonnector } from 'cozy-client/types/types'
-import { nameToColor } from 'cozy-ui/react/Avatar/helpers'
-import Grid from 'cozy-ui/transpiled/react/Grid'
-import Typography from 'cozy-ui/transpiled/react/Typography'
 import AppIcon from 'cozy-ui-plus/dist/AppIcon'
 
 import { STATUS } from '@/components/KonnectorHelpers'
@@ -26,7 +24,7 @@ const SectionAppTile = ({ item }: SectionAppTileProps): JSX.Element => {
   const shortcutImgSrc = file.getShortcutImgSrc(item as IOCozyFile)
 
   return (
-    <Grid item xs={6} key={item.id} className="section-app-group-grid">
+    <Grid size={6} key={item.id} className="section-app-group-grid">
       {item.type === 'konnector' ||
       item._type === 'io.cozy.apps.suggestions' ? (
         <AppIcon
@@ -58,7 +56,7 @@ const SectionAppTile = ({ item }: SectionAppTileProps): JSX.Element => {
 
 const SectionAppGroup = ({ items }: SectionAppGroupProps): JSX.Element => {
   return (
-    <Grid container spacing={1} className="section-app-group">
+    <Grid container spacing={{ xs: 0.5, sm: 1 }} className="section-app-group">
       {items.map(item => (
         <SectionAppTile key={item.id ?? item.name} item={item} />
       ))}

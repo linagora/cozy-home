@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
-import { Dialog } from 'cozy-ui/transpiled/react/CozyDialogs'
+import { StandardDialog } from '@linagora/twake-mui'
 
 import { SectionHeader } from '@/components/Sections/SectionHeader'
 import { SectionBody } from '@/components/Sections/SectionView'
@@ -29,7 +29,7 @@ const SectionDialog = (): JSX.Element | null => {
   if (!section) return null
 
   return (
-    <Dialog
+    <StandardDialog
       content={<SectionBody section={section} />}
       fullScreen={false}
       open

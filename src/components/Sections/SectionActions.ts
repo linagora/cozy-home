@@ -1,7 +1,4 @@
-import {
-  divider,
-  makeActions
-} from 'cozy-ui/transpiled/react/ActionsMenu/Actions'
+import { divider, makeActions } from '@linagora/twake-mui'
 
 import { DisplayMode } from '@/components/Sections/SectionsTypes'
 import { displayModeAction } from '@/components/Sections/actions/displayModeAction'

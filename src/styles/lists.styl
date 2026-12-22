@@ -37,9 +37,6 @@ $tablet-tile-with-gutter = $tablet-tile-size + $app-grid-gutter
             column-gap 0
             width: calc(100% - 1.25rem) !important // @stylint ignore
 
-        div[class*='MuiGrid-grid-xs']
-            padding 2px
-
     // 480px to 768px
     @media (min-width: rem(size-helper('min', BP-tiny))) and (max-width: rem(size-helper('max', BP-small)))
         grid-template-columns repeat(auto-fill, minmax($tablet-tile-with-gutter, 1fr))
@@ -232,7 +229,7 @@ div[class*='SquareAppIcon-icon-container'] .section-app-group
         z-index 2
         top rem(-6)
         left 'calc(50% + %s)' % rem(13)
-        padding rem(2)
+        padding rem(8)
         color var(--secondaryTextColor)
         opacity 0
         transition opacity 120ms ease
