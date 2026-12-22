@@ -1,13 +1,10 @@
 import React, { useState } from 'react'
 
 import { Icon, Lightbulb } from '@linagora/twake-icons'
+import { Alert, Button, Snackbar } from '@linagora/twake-mui'
 import { useSettings } from 'cozy-client'
 import { isFlagshipApp } from 'cozy-device-helper'
 import { useWebviewIntent } from 'cozy-intent'
-import Alert from 'cozy-ui/transpiled/react/Alert'
-import Button from 'cozy-ui/transpiled/react/Buttons'
-import Snackbar from 'cozy-ui/transpiled/react/Snackbar'
-import { makeStyles } from 'cozy-ui/transpiled/react/styles'
 import { useI18n } from 'twake-i18n'
 
 import useIncrementDefaultRedirectionViewCount from './useIncrementDefaultRedirectionViewCount'
@@ -16,18 +13,15 @@ import {
   useShouldShowDefaultRedirectionSnackbar
 } from './useShouldShowDefaultRedirectionSnackbar'
 
-const useStyles = makeStyles(theme => ({
-  snackbar: {
-    marginBottom: 'var(--flagship-bottom-height, 0)',
-    [theme.breakpoints.down('xs')]: {
-      bottom: 90
-    }
+const snackbarStyle = theme => ({
+  marginBottom: 'var(--flagship-bottom-height, 0)',
+  [theme.breakpoints.down('sm')]: {
+    bottom: 90
   }
-}))
+})
 
 const DefaultAppSnackbar = () => {
   const { t } = useI18n()
-  const classes = useStyles()
   const [isOpen, setIsOpen] = useState(true)
 
   const webviewIntent = useWebviewIntent()
@@ -65,7 +59,7 @@ const DefaultAppSnackbar = () => {
   return (
     <Snackbar
       open={showDefaultAppSnackbar}
-      className={classes.snackbar}
+      sx={snackbarStyle}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
     >
       <Alert
@@ -76,15 +70,21 @@ const DefaultAppSnackbar = () => {
         {t('defaultRedirection.snackbar.description')}
         <div className="u-ml-auto">
           <Button
-            label={t('defaultRedirection.snackbar.refuse')}
+            variant="text"
+            color="inherit"
             size="small"
             onClick={onRefuse}
-          />
+          >
+            {t('defaultRedirection.snackbar.refuse')}
+          </Button>
           <Button
-            label={t('defaultRedirection.snackbar.accept')}
+            variant="text"
+            color="inherit"
             size="small"
             onClick={onAccept}
-          />
+          >
+            {t('defaultRedirection.snackbar.accept')}
+          </Button>
         </div>
       </Alert>
     </Snackbar>

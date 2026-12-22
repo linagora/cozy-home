@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 
+import { Button, IllustrationDialog } from '@linagora/twake-mui'
 import { useClient } from 'cozy-client'
-import Button from 'cozy-ui/transpiled/react/Buttons'
-import { IllustrationDialog } from 'cozy-ui/transpiled/react/CozyDialogs'
 import { useI18n } from 'twake-i18n'
 
 import { useInstanceSettings } from '@/hooks/useInstanceSettings'
@@ -43,7 +42,7 @@ export const MoveModal = () => {
       content={t('move_modal.text', { from: movedFrom })}
       actions={
         <>
-          <Button onClick={closeModal} label={t('move_modal.button')} />
+          <Button onClick={closeModal}>{t('move_modal.button')}</Button>
         </>
       }
     />

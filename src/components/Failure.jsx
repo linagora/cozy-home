@@ -1,9 +1,7 @@
 import React from 'react'
 
 import { Icon } from '@linagora/twake-icons'
-import Button from 'cozy-ui/transpiled/react/Buttons'
-import Stack from 'cozy-ui/transpiled/react/Stack'
-import Typography from 'cozy-ui/transpiled/react/Typography'
+import { Button, Stack, Typography } from '@linagora/twake-mui'
 import { useI18n } from 'twake-i18n'
 
 import EmptyIcon from '@/assets/icons/color/default.svg'
@@ -16,11 +14,13 @@ export const Failure = ({ errorType }) => {
   const { t } = useI18n()
 
   return (
-    <Stack className="failure-wrapper u-flex u-flex-column u-flex-items-center u-ph-1">
+    <Stack
+      spacing={2}
+      className="failure-wrapper u-flex u-flex-column u-flex-items-center u-ph-1"
+    >
       <Icon icon={EmptyIcon} size={64} className="u-mb-1" />
 
       <Typography
-        tag="h2"
         className="u-ta-center u-primaryContrastTextColor u-mb-1"
         variant="h3"
         component="h1"
@@ -28,7 +28,7 @@ export const Failure = ({ errorType }) => {
         {t(`error.${errorType}`)}
       </Typography>
 
-      <Button label={t('error.button.reload')} onClick={reload} />
+      <Button onClick={reload}>{t('error.button.reload')}</Button>
     </Stack>
   )
 }

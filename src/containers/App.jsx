@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Navigate, Route } from 'react-router-dom'
 
+import { Layout, useBreakpoints } from '@linagora/twake-mui'
+import { Sprite } from '@linagora/twake-icons'
 import { BarComponent, BarProvider } from 'cozy-bar'
 import { useQuery } from 'cozy-client'
 import { isFlagshipApp } from 'cozy-device-helper'
@@ -8,9 +10,6 @@ import flag from 'cozy-flags'
 import { useWebviewIntent } from 'cozy-intent'
 import minilog from 'cozy-minilog'
 import { SearchDialog } from 'cozy-search'
-import { Layout } from 'cozy-ui/transpiled/react/Layout'
-import Spinner from 'cozy-ui/transpiled/react/Spinner'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
 
 import ReloadFocus from './ReloadFocus'
 
@@ -30,6 +29,7 @@ import MoveModal from '@/components/MoveModal'
 import { PersonalizationWrapper } from '@/components/Personalization/PersonalizationWrapper'
 import SectionDialog from '@/components/Sections/SectionDialog'
 import { formatShortcuts } from '@/components/Shortcuts/utils'
+import Spinner from '@/components/Spinner'
 import StoreRedirection from '@/components/StoreRedirection'
 import { useFetchInitialData } from '@/hooks/useFetchInitialData'
 import { SentryRoutes } from '@/lib/sentry'
@@ -43,8 +43,6 @@ import '../flags'
 
 import IconCozyHome from '@/components/Icons/IconCozyHome'
 import WorkplaceText from '@/components/Icons/WorkplaceText'
-
-import { Sprite } from '@linagora/twake-icons'
 
 window.flag = window.flag || flag
 window.minilog = minilog
@@ -139,7 +137,7 @@ const App = () => {
             )}
             {isFetching && (
               <main className="u-flex u-flex-items-center u-flex-justify-center">
-                <Spinner size="xxlarge" />
+                <Spinner />
               </main>
             )}
             {!isFetching && (

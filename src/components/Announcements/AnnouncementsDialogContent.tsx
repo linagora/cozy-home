@@ -1,9 +1,7 @@
 import cx from 'classnames'
 import React, { FC } from 'react'
 
-import Buttons from 'cozy-ui/transpiled/react/Buttons'
-import Markdown from 'cozy-ui/transpiled/react/Markdown'
-import Typography from 'cozy-ui/transpiled/react/Typography'
+import { Button, Markdown, Typography } from '@linagora/twake-mui'
 import { useI18n } from 'twake-i18n'
 
 // @ts-expect-error stylus files are not typed
@@ -59,7 +57,7 @@ const AnnouncementsDialogContent: FC<AnnouncementsDialogContentProps> = ({
       </Typography>
       <Typography
         align="center"
-        color="textSecondary"
+        color="text.secondary"
         className="u-mb-1"
         variant="body2"
       >
@@ -78,20 +76,18 @@ const AnnouncementsDialogContent: FC<AnnouncementsDialogContentProps> = ({
         <Markdown content={announcement.attributes.content} />
       </div>
       {announcement.attributes.main_action ? (
-        <Buttons
+        <Button
           fullWidth
           className="u-mb-half"
           variant="secondary"
-          label={announcement.attributes.main_action.label}
           onClick={handleMainAction}
-        />
+        >
+          {announcement.attributes.main_action.label}
+        </Button>
       ) : null}
-      <Buttons
-        fullWidth
-        label={t('AnnouncementsDialogContent.skip')}
-        variant="secondary"
-        onClick={onSkip}
-      />
+      <Button fullWidth variant="secondary" onClick={onSkip}>
+        {t('AnnouncementsDialogContent.skip')}
+      </Button>
       {secondaryImage ? (
         <img
           src={secondaryImage}

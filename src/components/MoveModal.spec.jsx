@@ -1,4 +1,9 @@
-import { render, fireEvent, configure } from '@testing-library/react'
+import {
+  render,
+  fireEvent,
+  configure,
+  waitForElementToBeRemoved
+} from '@testing-library/react'
 import React from 'react'
 
 import CozyClient, { CozyProvider } from 'cozy-client'
@@ -28,7 +33,7 @@ describe('MoveModal', () => {
     return { root, client }
   }
 
-  it('should send a delete request and hide itself on close', () => {
+  it('should send a delete request and hide itself on close', async () => {
     mockUseInstanceSettings.mockReturnValue({
       instanceSettings: { moved_from: 'source.cozy.tools' }
     })
@@ -39,14 +44,13 @@ describe('MoveModal', () => {
       )
     ).toBeTruthy()
 
-    const closeBtn = root.getByTestId('modal-close-button-0')
+    const closeBtn = root.getByRole('button', { name: 'Close' })
 
     fireEvent.click(closeBtn)
     expect(client.getStackClient().fetchJSON).toHaveBeenCalledWith(
       'DELETE',
       '/settings/instance/moved_from'
     )
-    const dialogPaper = root.queryByRole('none')
-    expect(dialogPaper.style.opacity).toBe('0')
+    await waitForElementToBeRemoved(() => root.queryByRole('dialog'))
   })
 })

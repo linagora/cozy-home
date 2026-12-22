@@ -1,7 +1,7 @@
 import React from 'react'
 
+import { Link } from '@linagora/twake-mui'
 import { useClient, generateWebLink } from 'cozy-client'
-import Link from 'cozy-ui/transpiled/react/Link'
 import SquareAppIcon from 'cozy-ui-plus/dist/SquareAppIcon'
 import { useI18n } from 'twake-i18n'
 

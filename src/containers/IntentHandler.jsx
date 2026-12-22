@@ -2,9 +2,9 @@ import React, { Component } from 'react'
 
 import { withClient } from 'cozy-client'
 import Intents from 'cozy-interapp'
-import Spinner from 'cozy-ui/transpiled/react/Spinner'
 import { translate } from 'twake-i18n'
 
+import Spinner from '@/components/Spinner'
 import appEntryPoint from '@/components/appEntryPoint'
 import IntentService from '@/containers/IntentService'
 
@@ -72,7 +72,7 @@ class IntentHandler extends Component {
       <div className="coz-service">
         {isInitializing && (
           <div className="coz-service-loading">
-            <Spinner size="xxlarge" />
+            <Spinner />
           </div>
         )}
         {error && (

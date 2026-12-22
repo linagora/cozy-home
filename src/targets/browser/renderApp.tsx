@@ -12,10 +12,10 @@ import React from 'react'
 import { HashRouter } from 'react-router-dom'
 
 import { handleOAuthResponse } from 'cozy-harvest-lib'
-import Spinner from 'cozy-ui/transpiled/react/Spinner'
 import { WebviewIntentProvider } from 'cozy-intent'
 
 import AppWrapper from '@/components/AppWrapper'
+import Spinner from '@/components/Spinner'
 import { closeApp, openApp } from '@/hooks/useOpenApp'
 
 import { Root } from 'react-dom/client'
@@ -28,7 +28,7 @@ import {
 
 export const renderApp = (root?: Root): void => {
   if (handleOAuthResponse()) {
-    root?.render(<Spinner size="xxlarge" middle={true} />)
+    root?.render(<Spinner middle />)
     return
   }
 

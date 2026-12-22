@@ -3,13 +3,12 @@ import SwipeableViews from 'react-swipeable-views'
 
 import { Icon, Left, Right } from '@linagora/twake-icons'
 import {
+  DialogCloseButton,
   FixedActionsDialog,
-  DialogCloseButton
-} from 'cozy-ui/transpiled/react/CozyDialogs'
-import IconButton from 'cozy-ui/transpiled/react/IconButton'
-import MobileStepper from 'cozy-ui/transpiled/react/MobileStepper'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
+  IconButton,
+  MobileStepper,
+  useBreakpoints
+} from '@linagora/twake-mui'
 
 import { AnnouncementsDialogContent } from './AnnouncementsDialogContent'
 import { Announcement } from './types'
@@ -87,7 +86,7 @@ const AnnouncementsDialog: FC<AnnouncementsDialogProps> = ({
       }
 
   return (
-    <CozyTheme>
+    <>
       <FixedActionsDialog
         open
         content={
@@ -130,7 +129,7 @@ const AnnouncementsDialog: FC<AnnouncementsDialogProps> = ({
         }
         {...extraProps}
       />
-    </CozyTheme>
+    </>
   )
 }
 

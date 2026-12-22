@@ -1,7 +1,6 @@
 import React, { useRef } from 'react'
 
-import PointerAlert from 'cozy-ui/transpiled/react/PointerAlert'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
+import { PointerAlert, useBreakpoints } from '@linagora/twake-mui'
 
 import { useContainerDimensions } from '@/hooks/useContainerDimensions'
 

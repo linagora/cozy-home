@@ -2,7 +2,8 @@ import React, { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 
 import { generateWebLink, useClient } from 'cozy-client'
-import Spinner from 'cozy-ui/transpiled/react/Spinner'
+
+import Spinner from '@/components/Spinner'
 
 /**
  * The assistant moved to the Assistant app, which opens a conversation on
@@ -24,7 +25,7 @@ const AssistantRedirect = () => {
     )
   }, [client, conversationId])
 
-  return <Spinner size="xxlarge" middle />
+  return <Spinner middle />
 }
 
 export default AssistantRedirect
