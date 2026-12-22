@@ -1,8 +1,7 @@
 import React from 'react'
 
+import { ShortcutDialog } from '@linagora/twake-mui'
 import { useClient } from 'cozy-client'
-import { ShortcutDialog } from 'cozy-ui/transpiled/react/CozyDialogs'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 
 import { useMagicFolder } from '@/components/Sections/hooks/useMagicFolder'
 import { isValidShortcutUrl } from '@/lib/shortcuts'
@@ -34,11 +33,7 @@ const ShortcutCreateModal = ({ onClose }) => {
     })
   }
 
-  return (
-    <CozyTheme>
-      <ShortcutDialog onSave={createShortcut} onClose={onClose} />
-    </CozyTheme>
-  )
+  return <ShortcutDialog onSave={createShortcut} onClose={onClose} />
 }
 
 export default ShortcutCreateModal

@@ -1,17 +1,18 @@
 import React, { useState } from 'react'
 
 import { Icon, CrossCircleOutline, PhoneUpload } from '@linagora/twake-icons'
+import {
+  CircularProgress,
+  IconButton,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText
+} from '@linagora/twake-mui'
 import { useClient, generateWebLink } from 'cozy-client'
 import { isFlagshipApp } from 'cozy-device-helper'
 import { useWebviewIntent } from 'cozy-intent'
-import CircularProgress from 'cozy-ui/transpiled/react/CircularProgress'
-import ListItem from 'cozy-ui/transpiled/react/ListItem'
-import ListItemIcon from 'cozy-ui/transpiled/react/ListItemIcon'
-import ListItemSecondaryAction from 'cozy-ui/transpiled/react/ListItemSecondaryAction'
-import ListItemText from 'cozy-ui/transpiled/react/ListItemText'
-import Typography from 'cozy-ui/transpiled/react/Typography'
 import AppLinker from 'cozy-ui-plus/dist/AppLinker'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 import { useI18n } from 'twake-i18n'
 
 import ConfirmStopBackupDialog from '@/components/BackupNotification/ConfirmStopBackupDialog'
@@ -69,58 +70,54 @@ const BackupNotification = () => {
         {({ onClick, href }) => (
           <div className={styles['backup-notification-wrapper']}>
             <ListItem
-              component="a"
-              ContainerComponent="div"
-              onClick={onClick}
-              href={href}
-            >
-              <ListItemIcon className="u-pos-relative">
-                <Icon icon={PhoneUpload} size={12} />
-                <CircularProgress
-                  variant="determinate"
-                  value={backupProgressPercentage}
-                  size={32}
-                  className="u-pos-absolute"
-                />
-                <CircularProgress
-                  variant="determinate"
-                  value={100}
-                  size={32}
-                  className="u-pos-absolute"
-                  classes={{
-                    svg: styles['backup-circular-progress-background']
-                  }}
-                />
-              </ListItemIcon>
-              <ListItemText
-                primary={
-                  <Typography variant="body1" className="u-primaryTextColor">
-                    {t('backup.backupInProgress')}
-                  </Typography>
-                }
-                secondary={`${
-                  totalMediasToBackupCount - mediasToBackupCount
-                } / ${totalMediasToBackupCount}`}
-              />
-              <ListItemSecondaryAction
-                onClick={() => setIsConfirmStopBackupDialogOpen(true)}
-              >
-                <ListItemIcon className="u-mr-half">
+              component="div"
+              disablePadding
+              secondaryAction={
+                <IconButton
+                  edge="end"
+                  aria-label={t('backup.confirmStopBackupModal.stop')}
+                  onClick={() => setIsConfirmStopBackupDialogOpen(true)}
+                >
                   <Icon icon={CrossCircleOutline} size={16} />
+                </IconButton>
+              }
+            >
+              <ListItemButton component="a" onClick={onClick} href={href}>
+                <ListItemIcon className="u-pos-relative">
+                  <Icon icon={PhoneUpload} size={12} />
+                  <CircularProgress
+                    variant="determinate"
+                    value={backupProgressPercentage}
+                    size={32}
+                    className="u-pos-absolute"
+                  />
+                  <CircularProgress
+                    variant="determinate"
+                    value={100}
+                    size={32}
+                    className="u-pos-absolute"
+                    classes={{
+                      svg: styles['backup-circular-progress-background']
+                    }}
+                  />
                 </ListItemIcon>
-              </ListItemSecondaryAction>
+                <ListItemText
+                  primary={t('backup.backupInProgress')}
+                  secondary={`${
+                    totalMediasToBackupCount - mediasToBackupCount
+                  } / ${totalMediasToBackupCount}`}
+                />
+              </ListItemButton>
             </ListItem>
           </div>
         )}
       </AppLinker>
-      <CozyTheme>
-        {isConfirmStopBackupDialogOpen && (
-          <ConfirmStopBackupDialog
-            onClose={() => setIsConfirmStopBackupDialogOpen(false)}
-            onStop={onStop}
-          />
-        )}
-      </CozyTheme>
+      {isConfirmStopBackupDialogOpen && (
+        <ConfirmStopBackupDialog
+          onClose={() => setIsConfirmStopBackupDialogOpen(false)}
+          onStop={onStop}
+        />
+      )}
     </div>
   )
 }

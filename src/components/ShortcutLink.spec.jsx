@@ -11,18 +11,10 @@ import { ShortcutLink } from './ShortcutLink'
 import AppLike from '@/test/AppLike'
 
 let mockIsMobile = false
-jest.mock('cozy-ui/transpiled/react/providers/Breakpoints', () => {
-  const actual = jest.requireActual(
-    'cozy-ui/transpiled/react/providers/Breakpoints'
-  )
-  const useBreakpoints = () => ({ isMobile: mockIsMobile })
-  return {
-    ...actual,
-    __esModule: true,
-    default: useBreakpoints,
-    useBreakpoints
-  }
-})
+jest.mock('@linagora/twake-mui', () => ({
+  ...jest.requireActual('@linagora/twake-mui'),
+  useBreakpoints: () => ({ isMobile: mockIsMobile })
+}))
 
 jest.mock('cozy-client', () => {
   return {

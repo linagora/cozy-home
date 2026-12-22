@@ -4,7 +4,8 @@ import { useParams } from 'react-router-dom'
 import { useClient } from 'cozy-client'
 import Intents from 'cozy-interapp'
 import log from 'cozy-logger'
-import Spinner from 'cozy-ui/transpiled/react/Spinner'
+
+import Spinner from '@/components/Spinner'
 
 const StoreRedirection = () => {
   const client = useClient()
@@ -21,7 +22,7 @@ const StoreRedirection = () => {
     })
   }, [client, category])
 
-  return <Spinner size="xxlarge" middle />
+  return <Spinner middle />
 }
 
 export default StoreRedirection

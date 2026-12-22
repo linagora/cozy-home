@@ -2,10 +2,10 @@ import cx from 'classnames'
 import React from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 
+import { useBreakpoints } from '@linagora/twake-mui'
 import { getFlagshipMetadata } from 'cozy-device-helper'
 import flag from 'cozy-flags'
 import { CozyConfirmDialogProvider } from 'cozy-harvest-lib'
-import { useBreakpoints } from 'cozy-ui/transpiled/react/providers/Breakpoints'
 
 import styles from './styles.styl'
 

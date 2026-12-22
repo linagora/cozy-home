@@ -7,15 +7,12 @@ import ShortcutCreateModal from './ShortcutCreateModal'
 import ShortcutEditModal from './ShortcutEditModal'
 
 let mockOnSave
-jest.mock('cozy-ui/transpiled/react/CozyDialogs', () => ({
+jest.mock('@linagora/twake-mui', () => ({
   ShortcutDialog: ({ onSave }) => {
     mockOnSave = onSave
     return null
   }
 }))
-jest.mock('cozy-ui-plus/dist/providers/CozyTheme', () => ({ children }) => (
-  <>{children}</>
-))
 jest.mock('@/components/Sections/hooks/useMagicFolder', () => ({
   useMagicFolder: () => 'magic-folder-id'
 }))

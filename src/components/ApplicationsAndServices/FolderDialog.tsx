@@ -13,20 +13,19 @@ import {
   Dots as DotsIcon,
   Trash as TrashIcon
 } from '@linagora/twake-icons'
-import { Dialog } from 'cozy-ui/transpiled/react/CozyDialogs'
-import IconButton from 'cozy-ui/transpiled/react/IconButton'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
+import {
+  ActionsMenu,
+  IconButton,
+  StandardDialog,
+  TextField,
+  makeAction,
+  makeActions,
+  type Action as ActionObject
+} from '@linagora/twake-mui'
 import { useI18n } from 'twake-i18n'
 
 import { TileContent } from './TileContent'
-import {
-  ActionsMenu,
-  FolderDialogItemProps,
-  FolderDialogProps,
-  makeAction,
-  makeActions,
-  TextField
-} from './types'
+import { FolderDialogItemProps, FolderDialogProps } from './types'
 
 const FolderDialogItem = ({
   item,
@@ -108,7 +107,7 @@ export const FolderDialog = ({
 
   const ids = folder.items.map(i => i.id)
   const actions = makeActions([
-    (): unknown =>
+    (): ActionObject =>
       makeAction({
         name: 'DissolveFolder',
         icon: TrashIcon,
@@ -119,7 +118,7 @@ export const FolderDialog = ({
 
   return (
     <>
-      <Dialog
+      <StandardDialog
         open
         onClose={handleClose}
         title={
@@ -157,7 +156,7 @@ export const FolderDialog = ({
           </SortableContext>
         }
       />
-      <CozyTheme>
+      <>
         <ActionsMenu
           ref={anchorRef}
           open={menuOpen}
@@ -165,7 +164,7 @@ export const FolderDialog = ({
           anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
           onClose={() => setMenuOpen(false)}
         />
-      </CozyTheme>
+      </>
     </>
   )
 }

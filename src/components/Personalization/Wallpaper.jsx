@@ -1,8 +1,8 @@
 import cx from 'classnames'
 import React, { useEffect, useState, useRef } from 'react'
 
+import { useBreakpoints } from '@linagora/twake-mui'
 import logger from 'cozy-logger'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
 
 import styles from './Wallpaper.styl'
 import { WallpaperItem } from './WallpaperItem'

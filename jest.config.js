@@ -50,6 +50,6 @@ module.exports = {
     '^.+\\.webapp$': '<rootDir>/test/jestLib/json-transformer.js'
   },
   transformIgnorePatterns: [
-    'node_modules/(?!cozy-ui|cozy-viewer|cozy-search|cozy-bar|cozy-devtools|cozy-harvest-lib|cozy-keys-lib|cozy-sharing|react-swipeable-views-core|copy-text-to-clipboard|pdfjs-dist)'
+    'node_modules/(?!@linagora/twake-mui|cozy-ui|cozy-viewer|cozy-search|cozy-bar|cozy-devtools|cozy-harvest-lib|cozy-keys-lib|cozy-sharing|react-swipeable-views-core|copy-text-to-clipboard|pdfjs-dist|react-markdown|remark-[^/]+|micromark[^/]*|mdast-[^/]+|unist-[^/]+|hast-[^/]+|vfile[^/]*|character-entities[^/]*|decode-named-character-reference|property-information|space-separated-tokens|comma-separated-tokens|html-url-attributes|estree-util-[^/]+|unified|bail|trough|devlop|is-plain-obj|trim-lines|zwitch|longest-streak|ccount|escape-string-regexp|markdown-table)'
   ]
 }

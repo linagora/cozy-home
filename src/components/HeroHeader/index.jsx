@@ -1,30 +1,20 @@
-import cx from 'classnames'
 import React from 'react'
 
+import { Avatar, Typography } from '@linagora/twake-mui'
 import { useClient } from 'cozy-client'
 import flag from 'cozy-flags'
-import Avatar from 'cozy-ui/transpiled/react/Avatar'
-import Typography from 'cozy-ui/transpiled/react/Typography'
-import { makeStyles } from 'cozy-ui/transpiled/react/styles'
 
 import { useInstanceSettings } from '@/hooks/useInstanceSettings'
 
-const useStyles = makeStyles(theme => {
-  return {
-    title: {
-      lineHeight: '28px',
-      letterSpacing: 0.35,
-      color:
-        theme.type === 'light'
-          ? 'rgba(28, 27, 31, 1)'
-          : 'rgba(255, 255, 255, 1)'
-    }
-  }
+const titleStyle = theme => ({
+  lineHeight: '28px',
+  letterSpacing: 0.35,
+  color: 'rgba(28, 27, 31, 1)',
+  ...theme.applyStyles('dark', { color: 'rgba(255, 255, 255, 1)' })
 })
 
 export const HeroHeader = () => {
   const client = useClient()
-  const classes = useStyles()
   const rootURL = client.getStackClient().uri
 
   const { instanceSettings } = useInstanceSettings(client)
@@ -43,7 +33,8 @@ export const HeroHeader = () => {
       />
       <Typography
         variant="h3"
-        className={cx('u-ta-center u-mv-0 u-mh-1', classes.title)}
+        className="u-ta-center u-mv-0 u-mh-1"
+        sx={titleStyle}
       >
         {displayName}
       </Typography>

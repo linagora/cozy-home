@@ -1,10 +1,10 @@
 import React, { useCallback } from 'react'
 
 import { Icon, LogoutLarge } from '@linagora/twake-icons'
+import { useBreakpoints } from '@linagora/twake-mui'
 import { useClient } from 'cozy-client'
 import { isFlagshipApp } from 'cozy-device-helper'
 import { useWebviewIntent } from 'cozy-intent'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
 import SquareAppIcon from 'cozy-ui-plus/dist/SquareAppIcon'
 import { useI18n } from 'twake-i18n'
 

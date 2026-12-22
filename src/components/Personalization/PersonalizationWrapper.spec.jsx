@@ -12,10 +12,9 @@ jest.mock('./PersonalizationModal', () => ({
     </button>
   )
 }))
-jest.mock('cozy-ui/transpiled/react/providers/Breakpoints', () => ({
-  __esModule: true,
-  default: () => ({ isMobile: false }),
-  BreakpointsProvider: ({ children }) => children
+jest.mock('@linagora/twake-mui', () => ({
+  ...jest.requireActual('@linagora/twake-mui'),
+  useBreakpoints: () => ({ isMobile: false })
 }))
 
 const setup = () =>

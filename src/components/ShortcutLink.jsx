@@ -3,6 +3,7 @@ import get from 'lodash/get'
 import React, { useState } from 'react'
 import { useOnLongPress } from 'rooks'
 
+import { Badge, Link, useBreakpoints } from '@linagora/twake-mui'
 import { Q, useClient, useFetchShortcut, useQuery, models } from 'cozy-client'
 import flag from 'cozy-flags'
 
@@ -10,9 +11,6 @@ const {
   file: { splitFilename, getShortcutImgSrc }
 } = models
 
-import Badge from 'cozy-ui/transpiled/react/Badge'
-import Link from 'cozy-ui/transpiled/react/Link'
-import { useBreakpoints } from 'cozy-ui/transpiled/react/providers/Breakpoints'
 import SquareAppIcon from 'cozy-ui-plus/dist/SquareAppIcon'
 
 import ShortcutActionsMenu from './Shortcuts/ShortcutActionsMenu'
@@ -21,6 +19,13 @@ import styles from './Shortcuts/shortcut.styl'
 import { getSafeShortcutHref } from '@/lib/shortcuts'
 
 const SHORTCUTS_DOCTYPE = 'io.cozy.files.shortcuts'
+
+// The badge only places the actions button: it draws nothing itself
+// MUI hides a badge from screen readers, and this one holds a button
+const actionsBadgeProps = {
+  'aria-hidden': false,
+  sx: { height: 'auto', minWidth: 0, border: 0, fontSize: 'inherit' }
+}
 
 const ShortcutLinkContent = ({ display = 'compact', file, ...props }) => {
   const client = useClient()
@@ -65,9 +70,8 @@ const ShortcutLinkContent = ({ display = 'compact', file, ...props }) => {
           shortcutInfos={shortcutInfos}
         />
       }
-      withBorder={false}
-      size="large"
       overlap="rectangular"
+      slotProps={{ badge: actionsBadgeProps }}
       className={cx(display === 'compact' && styles['shortcut-badge--compact'])}
     >
       <Link

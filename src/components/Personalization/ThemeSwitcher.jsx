@@ -1,10 +1,9 @@
 import React from 'react'
 
 import { Icon } from '@linagora/twake-icons'
+import { Tab, Tabs } from '@linagora/twake-mui'
 import { useClient, useQuery } from 'cozy-client'
 import log from 'cozy-logger'
-import Tab from 'cozy-ui/transpiled/react/Tab'
-import Tabs from 'cozy-ui/transpiled/react/Tabs'
 import { useI18n } from 'twake-i18n'
 
 import { themeOptions } from './constants'

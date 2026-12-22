@@ -2,11 +2,13 @@ import cx from 'classnames'
 import React from 'react'
 
 import { Icon, Cross } from '@linagora/twake-icons'
-import Avatar from 'cozy-ui/transpiled/react/Avatar'
-import IconButton from 'cozy-ui/transpiled/react/IconButton'
-import Typography from 'cozy-ui/transpiled/react/Typography'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
-import { useCozyTheme } from 'cozy-ui/transpiled/react/providers/CozyTheme'
+import {
+  Avatar,
+  IconButton,
+  Typography,
+  useBreakpoints
+} from '@linagora/twake-mui'
+import { useCozyTheme } from 'cozy-ui-plus/dist/providers/CozyTheme'
 import { useI18n } from 'twake-i18n'
 
 import styles from './Wallpaper.styl'
@@ -41,7 +43,7 @@ export const WallpaperItem = ({
     ? undefined
     : wallpaper.role === 'import'
       ? 'primary'
-      : 'textSecondary'
+      : 'text.secondary'
 
   const labelStyle = wallpaper.labelColor
     ? { color: wallpaper.labelColor }
@@ -90,7 +92,7 @@ export const WallpaperItem = ({
           <Avatar
             color="var(--primaryColor)"
             className={isMobile ? undefined : 'u-o-40'}
-            size={isMobile ? 'small' : undefined}
+            size={isMobile ? 40 : 'm'}
           >
             <IconButton
               size="small"

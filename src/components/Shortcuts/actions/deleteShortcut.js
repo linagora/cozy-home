@@ -1,5 +1,5 @@
 import { Trash } from '@linagora/twake-icons'
-import { makeAction } from 'cozy-ui/transpiled/react/ActionsMenu/Actions/makeAction'
+import { makeAction } from '@linagora/twake-mui'
 
 export const deleteShortcut = ({ file, client, t }) => {
   const label = t('shortcut.delete')

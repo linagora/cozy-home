@@ -1,9 +1,9 @@
 import cx from 'classnames'
 import React, { useState, useRef } from 'react'
 
+import { useBreakpoints } from '@linagora/twake-mui'
 import { useQuery } from 'cozy-client'
 import type { IOCozyKonnector } from 'cozy-client/types/types'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
 import { useI18n } from 'twake-i18n'
 
 import { useSections } from './SectionsContext'

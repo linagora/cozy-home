@@ -1,7 +1,7 @@
 import React from 'react'
 
+import { Divider } from '@linagora/twake-mui'
 import { useClient, useQuery } from 'cozy-client'
-import Divider from 'cozy-ui/transpiled/react/Divider'
 import { useCozyTheme } from 'cozy-ui-plus/dist/providers/CozyTheme'
 
 import { makeContextQuery } from '@/queries'

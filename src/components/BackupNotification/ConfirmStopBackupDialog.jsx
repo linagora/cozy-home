@@ -1,8 +1,6 @@
 import React from 'react'
 
-import Button from 'cozy-ui/transpiled/react/Buttons'
-import { ConfirmDialog } from 'cozy-ui/transpiled/react/CozyDialogs'
-import Typography from 'cozy-ui/transpiled/react/Typography'
+import { Button, ConfirmDialog, Typography } from '@linagora/twake-mui'
 import { useI18n } from 'twake-i18n'
 
 const ConfirmStopBackupDialog = ({ onClose, onStop }) => {
@@ -21,15 +19,12 @@ const ConfirmStopBackupDialog = ({ onClose, onStop }) => {
       }
       actions={
         <>
-          <Button
-            variant="secondary"
-            label={t('backup.confirmStopBackupModal.cancel')}
-            onClick={onClose}
-          />
-          <Button
-            label={t('backup.confirmStopBackupModal.stop')}
-            onClick={onStop}
-          />
+          <Button variant="secondary" onClick={onClose}>
+            {t('backup.confirmStopBackupModal.cancel')}
+          </Button>
+          <Button onClick={onStop}>
+            {t('backup.confirmStopBackupModal.stop')}
+          </Button>
         </>
       }
     />

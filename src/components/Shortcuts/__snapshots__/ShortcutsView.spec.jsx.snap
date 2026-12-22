@@ -11,19 +11,29 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
         <div
           class="shortcuts-list-wrapper u-m-auto u-w-100"
         >
-          <h6
-            class="MuiTypography-root styles__divider___SuA5q u-mv-0 MuiTypography-subtitle2 MuiTypography-colorTextPrimary"
+          <div
+            aria-orientation="horizontal"
+            class="MuiDivider-root MuiDivider-fullWidth MuiDivider-withChildren MuiDivider-textAlignLeft u-mv-0 css-12r2z62-MuiDivider-root"
+            role="separator"
           >
-            List title
-          </h6>
+            <span
+              class="MuiDivider-wrapper css-1f3qasw-MuiDivider-wrapper"
+            >
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle2 css-1op0n6e-MuiTypography-root"
+              >
+                List title
+              </h6>
+            </span>
+          </div>
           <div
             class="shortcuts-list shortcuts-list--gutter u-w-100 u-mh-auto u-mv-3 u-mv-2-t u-flex-justify-center"
           >
             <span
-              class="MuiBadge-root shortcut-badge--compact"
+              class="MuiBadge-root shortcut-badge--compact css-63ezxx-MuiBadge-root"
             >
               <a
-                class="MuiTypography-root MuiLink-root MuiLink-underlineNone scale-hover MuiTypography-colorPrimary"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone scale-hover css-1o0kfx0-MuiTypography-root-MuiLink-root"
                 href="#"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -55,7 +65,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                         style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                       >
                         <svg
+                          aria-hidden="true"
                           class="twake-icon"
+                          focusable="false"
                           height="10"
                           viewBox="0 0 16 16"
                           width="10"
@@ -76,39 +88,33 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                 </div>
               </a>
               <span
-                class="MuiBadge-badge badgeSizeLarge MuiBadge-anchorOriginTopRightRectangular"
+                aria-hidden="false"
+                class="MuiBadge-badge MuiBadge-standard MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightRectangular MuiBadge-overlapRectangular css-1matize-MuiBadge-badge"
+                style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"
               >
                 <button
                   aria-expanded="false"
                   aria-haspopup="menu"
                   aria-label="Shortcut actions"
-                  class="MuiButtonBase-root MuiIconButton-root shortcut-actions-menu small"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall shortcut-actions-menu css-1cgz8v5-MuiButtonBase-root-MuiIconButton-root"
                   tabindex="0"
                   type="button"
                 >
-                  <span
-                    class="MuiIconButton-label"
+                  <svg
+                    aria-hidden="true"
+                    class="twake-icon"
+                    focusable="false"
+                    height="16"
+                    style="transform: rotate(90deg);"
+                    viewBox="0 0 16 4"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <svg
-                      class="twake-icon"
-                      height="16"
-                      style="transform: rotate(90deg);"
-                      viewBox="0 0 16 4"
-                      width="16"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-                      />
-                    </svg>
-                  </span>
-                  <span
-                    class="MuiTouchRipple-root"
-                  />
+                    <path
+                      d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                    />
+                  </svg>
                 </button>
-                <div
-                  class="TwakeTheme--light u-dc"
-                />
               </span>
             </span>
           </div>
@@ -117,35 +123,40 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
     </div>
     <div
       aria-hidden="true"
-      class="MuiPopover-root-9"
+      class="MuiPopover-root MuiMenu-root MuiModal-root MuiModal-hidden css-d718ne-MuiModal-root-MuiPopover-root-MuiMenu-root"
       role="presentation"
-      style="position: fixed; z-index: var(--zIndex-modal); inset: 0px; visibility: hidden;"
     >
       <div
-        data-test="sentinelStart"
-        tabindex="0"
+        aria-hidden="true"
+        class="MuiBackdrop-root MuiBackdrop-invisible MuiModal-backdrop css-1u28bmg-MuiBackdrop-root-MuiModal-backdrop"
+        style="opacity: 0; visibility: hidden;"
       />
       <div
-        class="MuiPaper-root-11 MuiMenu-paper-7 MuiPopover-paper-10 MuiPaper-elevation8-22 MuiPaper-rounded-12"
-        style="opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;"
+        data-testid="sentinelStart"
+        tabindex="-1"
+      />
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper MuiMenu-paper css-1rvoysc-MuiPaper-root-MuiPopover-paper-MuiMenu-paper"
+        style="--Paper-shadow: var(--twake-shadows-8); --Paper-overlay: var(--twake-overlays-8); opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;"
         tabindex="-1"
       >
         <ul
-          class="MuiList-root-40 MuiMenu-list-8 MuiList-padding-41"
+          class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
           role="menu"
           tabindex="-1"
         >
           <li
-            aria-disabled="false"
-            class="MuiListItem-root-47 MuiButtonBase-root-55 MuiListItem-root-47 MuiMenuItem-root-44 cozyActionsItem MuiMenuItem-gutters-45 MuiListItem-gutters-52 MuiListItem-button-53 Mui-focusVisible Mui-focusVisible medium"
+            class="MuiButtonBase-root Mui-focusVisible MuiMenuItem-root MuiMenuItem-gutters css-yrmeez-MuiButtonBase-root-MuiMenuItem-root"
             role="menuitem"
             tabindex="0"
           >
             <div
-              class="MuiListItemIcon-root-60 cozyListItemIcon"
+              class="MuiListItemIcon-root css-ohyn33-MuiListItemIcon-root"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -157,29 +168,27 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
               </svg>
             </div>
             <div
-              class="MuiListItemText-root-62"
+              class="MuiListItemText-root css-14f9xts-MuiListItemText-root"
             >
               <span
-                class="MuiTypography-root-68 MuiListItemText-primary-66 MuiTypography-body1-70 MuiTypography-displayBlock-97"
+                class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1sdatyu-MuiTypography-root"
               >
                 Modify shortcut
               </span>
             </div>
-            <span
-              class="MuiTouchRipple-root-104"
-            />
           </li>
           <li
-            aria-disabled="false"
-            class="MuiListItem-root-47 MuiButtonBase-root-55 MuiListItem-root-47 MuiMenuItem-root-44 cozyActionsItem MuiMenuItem-gutters-45 MuiListItem-gutters-52 MuiListItem-button-53 medium"
+            class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters css-yrmeez-MuiButtonBase-root-MuiMenuItem-root"
             role="menuitem"
-            tabindex="0"
+            tabindex="-1"
           >
             <div
-              class="MuiListItemIcon-root-60 cozyListItemIcon"
+              class="MuiListItemIcon-root css-ohyn33-MuiListItemIcon-root"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -191,23 +200,20 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
               </svg>
             </div>
             <div
-              class="MuiListItemText-root-62"
+              class="MuiListItemText-root css-14f9xts-MuiListItemText-root"
             >
               <span
-                class="MuiTypography-root-68 MuiListItemText-primary-66 MuiTypography-body1-70 MuiTypography-displayBlock-97"
+                class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1sdatyu-MuiTypography-root"
               >
                 Delete
               </span>
             </div>
-            <span
-              class="MuiTouchRipple-root-104"
-            />
           </li>
         </ul>
       </div>
       <div
-        data-test="sentinelEnd"
-        tabindex="0"
+        data-testid="sentinelEnd"
+        tabindex="-1"
       />
     </div>
   </body>,
@@ -218,19 +224,29 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
       <div
         class="shortcuts-list-wrapper u-m-auto u-w-100"
       >
-        <h6
-          class="MuiTypography-root styles__divider___SuA5q u-mv-0 MuiTypography-subtitle2 MuiTypography-colorTextPrimary"
+        <div
+          aria-orientation="horizontal"
+          class="MuiDivider-root MuiDivider-fullWidth MuiDivider-withChildren MuiDivider-textAlignLeft u-mv-0 css-12r2z62-MuiDivider-root"
+          role="separator"
         >
-          List title
-        </h6>
+          <span
+            class="MuiDivider-wrapper css-1f3qasw-MuiDivider-wrapper"
+          >
+            <h6
+              class="MuiTypography-root MuiTypography-subtitle2 css-1op0n6e-MuiTypography-root"
+            >
+              List title
+            </h6>
+          </span>
+        </div>
         <div
           class="shortcuts-list shortcuts-list--gutter u-w-100 u-mh-auto u-mv-3 u-mv-2-t u-flex-justify-center"
         >
           <span
-            class="MuiBadge-root shortcut-badge--compact"
+            class="MuiBadge-root shortcut-badge--compact css-63ezxx-MuiBadge-root"
           >
             <a
-              class="MuiTypography-root MuiLink-root MuiLink-underlineNone scale-hover MuiTypography-colorPrimary"
+              class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone scale-hover css-1o0kfx0-MuiTypography-root-MuiLink-root"
               href="#"
               rel="noopener noreferrer"
               target="_blank"
@@ -262,7 +278,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                       style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                     >
                       <svg
+                        aria-hidden="true"
                         class="twake-icon"
+                        focusable="false"
                         height="10"
                         viewBox="0 0 16 16"
                         width="10"
@@ -283,39 +301,33 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
               </div>
             </a>
             <span
-              class="MuiBadge-badge badgeSizeLarge MuiBadge-anchorOriginTopRightRectangular"
+              aria-hidden="false"
+              class="MuiBadge-badge MuiBadge-standard MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightRectangular MuiBadge-overlapRectangular css-1matize-MuiBadge-badge"
+              style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"
             >
               <button
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="Shortcut actions"
-                class="MuiButtonBase-root MuiIconButton-root shortcut-actions-menu small"
+                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall shortcut-actions-menu css-1cgz8v5-MuiButtonBase-root-MuiIconButton-root"
                 tabindex="0"
                 type="button"
               >
-                <span
-                  class="MuiIconButton-label"
+                <svg
+                  aria-hidden="true"
+                  class="twake-icon"
+                  focusable="false"
+                  height="16"
+                  style="transform: rotate(90deg);"
+                  viewBox="0 0 16 4"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <svg
-                    class="twake-icon"
-                    height="16"
-                    style="transform: rotate(90deg);"
-                    viewBox="0 0 16 4"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-                    />
-                  </svg>
-                </span>
-                <span
-                  class="MuiTouchRipple-root"
-                />
+                  <path
+                    d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                  />
+                </svg>
               </button>
-              <div
-                class="TwakeTheme--light u-dc"
-              />
             </span>
           </span>
         </div>
@@ -387,25 +399,35 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
         <div
           class="shortcuts-list-wrapper u-m-auto u-w-100"
         >
-          <h6
-            class="MuiTypography-root styles__divider___SuA5q u-mv-0 MuiTypography-subtitle2 MuiTypography-colorTextPrimary"
+          <div
+            aria-orientation="horizontal"
+            class="MuiDivider-root MuiDivider-fullWidth MuiDivider-withChildren MuiDivider-textAlignLeft u-mv-0 css-12r2z62-MuiDivider-root"
+            role="separator"
           >
-            a
-          </h6>
+            <span
+              class="MuiDivider-wrapper css-1f3qasw-MuiDivider-wrapper"
+            >
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle2 css-1op0n6e-MuiTypography-root"
+              >
+                a
+              </h6>
+            </span>
+          </div>
           <div
             class="shortcuts-list shortcuts-list--gutter u-w-100 u-mh-auto u-mv-3 u-mv-2-t u-flex-justify-center"
           >
             <span
-              class="MuiBadge-root shortcut-badge--compact"
+              class="MuiBadge-root shortcut-badge--compact css-63ezxx-MuiBadge-root"
             >
               <a
-                class="MuiTypography-root MuiLink-root MuiLink-underlineNone scale-hover MuiTypography-colorPrimary"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone scale-hover css-1o0kfx0-MuiTypography-root-MuiLink-root"
                 href="#"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 <div
-                  class="makeStyles-tileWrapper-118"
+                  class="makeStyles-tileWrapper-11"
                   data-testid="square-app-icon"
                 >
                   <span
@@ -415,7 +437,7 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                       class="MuiBadge-root styles__SquareAppIcon-wrapper___3aoSx styles__SquareAppIcon-wrapper--light___AqjR- undefined"
                     >
                       <h2
-                        class="MuiTypography-root makeStyles-letter-116 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                        class="MuiTypography-root makeStyles-letter-9 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                       >
                         B
                       </h2>
@@ -431,7 +453,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                         style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                       >
                         <svg
+                          aria-hidden="true"
                           class="twake-icon"
+                          focusable="false"
                           height="10"
                           viewBox="0 0 16 16"
                           width="10"
@@ -445,46 +469,40 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                     </span>
                   </span>
                   <h6
-                    class="MuiTypography-root makeStyles-name-114 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                    class="MuiTypography-root makeStyles-name-7 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                   >
                     b
                   </h6>
                 </div>
               </a>
               <span
-                class="MuiBadge-badge badgeSizeLarge MuiBadge-anchorOriginTopRightRectangular"
+                aria-hidden="false"
+                class="MuiBadge-badge MuiBadge-standard MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightRectangular MuiBadge-overlapRectangular css-1matize-MuiBadge-badge"
+                style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"
               >
                 <button
                   aria-expanded="false"
                   aria-haspopup="menu"
                   aria-label="Shortcut actions"
-                  class="MuiButtonBase-root MuiIconButton-root shortcut-actions-menu small"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall shortcut-actions-menu css-1cgz8v5-MuiButtonBase-root-MuiIconButton-root"
                   tabindex="0"
                   type="button"
                 >
-                  <span
-                    class="MuiIconButton-label"
+                  <svg
+                    aria-hidden="true"
+                    class="twake-icon"
+                    focusable="false"
+                    height="16"
+                    style="transform: rotate(90deg);"
+                    viewBox="0 0 16 4"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <svg
-                      class="twake-icon"
-                      height="16"
-                      style="transform: rotate(90deg);"
-                      viewBox="0 0 16 4"
-                      width="16"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-                      />
-                    </svg>
-                  </span>
-                  <span
-                    class="MuiTouchRipple-root"
-                  />
+                    <path
+                      d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                    />
+                  </svg>
                 </button>
-                <div
-                  class="TwakeTheme--light u-dc"
-                />
               </span>
             </span>
           </div>
@@ -492,25 +510,35 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
         <div
           class="shortcuts-list-wrapper u-m-auto u-w-100"
         >
-          <h6
-            class="MuiTypography-root styles__divider___SuA5q u-mv-0 MuiTypography-subtitle2 MuiTypography-colorTextPrimary"
+          <div
+            aria-orientation="horizontal"
+            class="MuiDivider-root MuiDivider-fullWidth MuiDivider-withChildren MuiDivider-textAlignLeft u-mv-0 css-12r2z62-MuiDivider-root"
+            role="separator"
           >
-            c
-          </h6>
+            <span
+              class="MuiDivider-wrapper css-1f3qasw-MuiDivider-wrapper"
+            >
+              <h6
+                class="MuiTypography-root MuiTypography-subtitle2 css-1op0n6e-MuiTypography-root"
+              >
+                c
+              </h6>
+            </span>
+          </div>
           <div
             class="shortcuts-list shortcuts-list--gutter u-w-100 u-mh-auto u-mv-3 u-mv-2-t u-flex-justify-center"
           >
             <span
-              class="MuiBadge-root shortcut-badge--compact"
+              class="MuiBadge-root shortcut-badge--compact css-63ezxx-MuiBadge-root"
             >
               <a
-                class="MuiTypography-root MuiLink-root MuiLink-underlineNone scale-hover MuiTypography-colorPrimary"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone scale-hover css-1o0kfx0-MuiTypography-root-MuiLink-root"
                 href="#"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 <div
-                  class="makeStyles-tileWrapper-118"
+                  class="makeStyles-tileWrapper-11"
                   data-testid="square-app-icon"
                 >
                   <span
@@ -520,7 +548,7 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                       class="MuiBadge-root styles__SquareAppIcon-wrapper___3aoSx styles__SquareAppIcon-wrapper--light___AqjR- undefined"
                     >
                       <h2
-                        class="MuiTypography-root makeStyles-letter-116 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                        class="MuiTypography-root makeStyles-letter-9 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                       >
                         D
                       </h2>
@@ -536,7 +564,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                         style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                       >
                         <svg
+                          aria-hidden="true"
                           class="twake-icon"
+                          focusable="false"
                           height="10"
                           viewBox="0 0 16 16"
                           width="10"
@@ -550,46 +580,40 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                     </span>
                   </span>
                   <h6
-                    class="MuiTypography-root makeStyles-name-114 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                    class="MuiTypography-root makeStyles-name-7 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                   >
                     d
                   </h6>
                 </div>
               </a>
               <span
-                class="MuiBadge-badge badgeSizeLarge MuiBadge-anchorOriginTopRightRectangular"
+                aria-hidden="false"
+                class="MuiBadge-badge MuiBadge-standard MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightRectangular MuiBadge-overlapRectangular css-1matize-MuiBadge-badge"
+                style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"
               >
                 <button
                   aria-expanded="false"
                   aria-haspopup="menu"
                   aria-label="Shortcut actions"
-                  class="MuiButtonBase-root MuiIconButton-root shortcut-actions-menu small"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall shortcut-actions-menu css-1cgz8v5-MuiButtonBase-root-MuiIconButton-root"
                   tabindex="0"
                   type="button"
                 >
-                  <span
-                    class="MuiIconButton-label"
+                  <svg
+                    aria-hidden="true"
+                    class="twake-icon"
+                    focusable="false"
+                    height="16"
+                    style="transform: rotate(90deg);"
+                    viewBox="0 0 16 4"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
                   >
-                    <svg
-                      class="twake-icon"
-                      height="16"
-                      style="transform: rotate(90deg);"
-                      viewBox="0 0 16 4"
-                      width="16"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-                      />
-                    </svg>
-                  </span>
-                  <span
-                    class="MuiTouchRipple-root"
-                  />
+                    <path
+                      d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                    />
+                  </svg>
                 </button>
-                <div
-                  class="TwakeTheme--light u-dc"
-                />
               </span>
             </span>
           </div>
@@ -598,35 +622,40 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
     </div>
     <div
       aria-hidden="true"
-      class="MuiPopover-root-122"
+      class="MuiPopover-root MuiMenu-root MuiModal-root MuiModal-hidden css-d718ne-MuiModal-root-MuiPopover-root-MuiMenu-root"
       role="presentation"
-      style="position: fixed; z-index: var(--zIndex-modal); inset: 0px; visibility: hidden;"
     >
       <div
-        data-test="sentinelStart"
-        tabindex="0"
+        aria-hidden="true"
+        class="MuiBackdrop-root MuiBackdrop-invisible MuiModal-backdrop css-1u28bmg-MuiBackdrop-root-MuiModal-backdrop"
+        style="opacity: 0; visibility: hidden;"
       />
       <div
-        class="MuiPaper-root-128 MuiMenu-paper-120 MuiPopover-paper-123 MuiPaper-elevation8-139 MuiPaper-rounded-129"
-        style="opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;"
+        data-testid="sentinelStart"
+        tabindex="-1"
+      />
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper MuiMenu-paper css-1rvoysc-MuiPaper-root-MuiPopover-paper-MuiMenu-paper"
+        style="--Paper-shadow: var(--twake-shadows-8); --Paper-overlay: var(--twake-overlays-8); opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;"
         tabindex="-1"
       >
         <ul
-          class="MuiList-root-157 MuiMenu-list-121 MuiList-padding-158"
+          class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
           role="menu"
           tabindex="-1"
         >
           <li
-            aria-disabled="false"
-            class="MuiListItem-root-164 MuiButtonBase-root-172 MuiListItem-root-164 MuiMenuItem-root-161 cozyActionsItem MuiMenuItem-gutters-162 MuiListItem-gutters-169 MuiListItem-button-170 Mui-focusVisible Mui-focusVisible medium"
+            class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters css-yrmeez-MuiButtonBase-root-MuiMenuItem-root"
             role="menuitem"
             tabindex="0"
           >
             <div
-              class="MuiListItemIcon-root-177 cozyListItemIcon"
+              class="MuiListItemIcon-root css-ohyn33-MuiListItemIcon-root"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -638,29 +667,30 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               </svg>
             </div>
             <div
-              class="MuiListItemText-root-179"
+              class="MuiListItemText-root css-14f9xts-MuiListItemText-root"
             >
               <span
-                class="MuiTypography-root-185 MuiListItemText-primary-183 MuiTypography-body1-187 MuiTypography-displayBlock-214"
+                class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1sdatyu-MuiTypography-root"
               >
                 Modify shortcut
               </span>
             </div>
             <span
-              class="MuiTouchRipple-root-314"
+              class="MuiTouchRipple-root css-r3djoj-MuiTouchRipple-root"
             />
           </li>
           <li
-            aria-disabled="false"
-            class="MuiListItem-root-164 MuiButtonBase-root-172 MuiListItem-root-164 MuiMenuItem-root-161 cozyActionsItem MuiMenuItem-gutters-162 MuiListItem-gutters-169 MuiListItem-button-170 medium"
+            class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters css-yrmeez-MuiButtonBase-root-MuiMenuItem-root"
             role="menuitem"
-            tabindex="0"
+            tabindex="-1"
           >
             <div
-              class="MuiListItemIcon-root-177 cozyListItemIcon"
+              class="MuiListItemIcon-root css-ohyn33-MuiListItemIcon-root"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -672,56 +702,58 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               </svg>
             </div>
             <div
-              class="MuiListItemText-root-179"
+              class="MuiListItemText-root css-14f9xts-MuiListItemText-root"
             >
               <span
-                class="MuiTypography-root-185 MuiListItemText-primary-183 MuiTypography-body1-187 MuiTypography-displayBlock-214"
+                class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1sdatyu-MuiTypography-root"
               >
                 Delete
               </span>
             </div>
-            <span
-              class="MuiTouchRipple-root-314"
-            />
           </li>
         </ul>
       </div>
       <div
-        data-test="sentinelEnd"
-        tabindex="0"
+        data-testid="sentinelEnd"
+        tabindex="-1"
       />
     </div>
     <div
       aria-hidden="true"
-      class="MuiPopover-root-126"
+      class="MuiPopover-root MuiMenu-root MuiModal-root MuiModal-hidden css-d718ne-MuiModal-root-MuiPopover-root-MuiMenu-root"
       role="presentation"
-      style="position: fixed; z-index: var(--zIndex-modal); inset: 0px; visibility: hidden;"
     >
       <div
-        data-test="sentinelStart"
-        tabindex="0"
+        aria-hidden="true"
+        class="MuiBackdrop-root MuiBackdrop-invisible MuiModal-backdrop css-1u28bmg-MuiBackdrop-root-MuiModal-backdrop"
+        style="opacity: 0; visibility: hidden;"
       />
       <div
-        class="MuiPaper-root-217 MuiMenu-paper-124 MuiPopover-paper-127 MuiPaper-elevation8-228 MuiPaper-rounded-218"
-        style="opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;"
+        data-testid="sentinelStart"
+        tabindex="-1"
+      />
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 MuiPopover-paper MuiMenu-paper css-1rvoysc-MuiPaper-root-MuiPopover-paper-MuiMenu-paper"
+        style="--Paper-shadow: var(--twake-shadows-8); --Paper-overlay: var(--twake-overlays-8); opacity: 0; transform: scale(0.75, 0.5625); visibility: hidden;"
         tabindex="-1"
       >
         <ul
-          class="MuiList-root-246 MuiMenu-list-125 MuiList-padding-247"
+          class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
           role="menu"
           tabindex="-1"
         >
           <li
-            aria-disabled="false"
-            class="MuiListItem-root-253 MuiButtonBase-root-261 MuiListItem-root-253 MuiMenuItem-root-250 cozyActionsItem MuiMenuItem-gutters-251 MuiListItem-gutters-258 MuiListItem-button-259 Mui-focusVisible Mui-focusVisible medium"
+            class="MuiButtonBase-root Mui-focusVisible MuiMenuItem-root MuiMenuItem-gutters css-yrmeez-MuiButtonBase-root-MuiMenuItem-root"
             role="menuitem"
             tabindex="0"
           >
             <div
-              class="MuiListItemIcon-root-266 cozyListItemIcon"
+              class="MuiListItemIcon-root css-ohyn33-MuiListItemIcon-root"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -733,29 +765,27 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               </svg>
             </div>
             <div
-              class="MuiListItemText-root-268"
+              class="MuiListItemText-root css-14f9xts-MuiListItemText-root"
             >
               <span
-                class="MuiTypography-root-274 MuiListItemText-primary-272 MuiTypography-body1-276 MuiTypography-displayBlock-303"
+                class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1sdatyu-MuiTypography-root"
               >
                 Modify shortcut
               </span>
             </div>
-            <span
-              class="MuiTouchRipple-root-324"
-            />
           </li>
           <li
-            aria-disabled="false"
-            class="MuiListItem-root-253 MuiButtonBase-root-261 MuiListItem-root-253 MuiMenuItem-root-250 cozyActionsItem MuiMenuItem-gutters-251 MuiListItem-gutters-258 MuiListItem-button-259 medium"
+            class="MuiButtonBase-root MuiMenuItem-root MuiMenuItem-gutters css-yrmeez-MuiButtonBase-root-MuiMenuItem-root"
             role="menuitem"
-            tabindex="0"
+            tabindex="-1"
           >
             <div
-              class="MuiListItemIcon-root-266 cozyListItemIcon"
+              class="MuiListItemIcon-root css-ohyn33-MuiListItemIcon-root"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -767,23 +797,20 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               </svg>
             </div>
             <div
-              class="MuiListItemText-root-268"
+              class="MuiListItemText-root css-14f9xts-MuiListItemText-root"
             >
               <span
-                class="MuiTypography-root-274 MuiListItemText-primary-272 MuiTypography-body1-276 MuiTypography-displayBlock-303"
+                class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1sdatyu-MuiTypography-root"
               >
                 Delete
               </span>
             </div>
-            <span
-              class="MuiTouchRipple-root-324"
-            />
           </li>
         </ul>
       </div>
       <div
-        data-test="sentinelEnd"
-        tabindex="0"
+        data-testid="sentinelEnd"
+        tabindex="-1"
       />
     </div>
   </body>,
@@ -794,25 +821,35 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
       <div
         class="shortcuts-list-wrapper u-m-auto u-w-100"
       >
-        <h6
-          class="MuiTypography-root styles__divider___SuA5q u-mv-0 MuiTypography-subtitle2 MuiTypography-colorTextPrimary"
+        <div
+          aria-orientation="horizontal"
+          class="MuiDivider-root MuiDivider-fullWidth MuiDivider-withChildren MuiDivider-textAlignLeft u-mv-0 css-12r2z62-MuiDivider-root"
+          role="separator"
         >
-          a
-        </h6>
+          <span
+            class="MuiDivider-wrapper css-1f3qasw-MuiDivider-wrapper"
+          >
+            <h6
+              class="MuiTypography-root MuiTypography-subtitle2 css-1op0n6e-MuiTypography-root"
+            >
+              a
+            </h6>
+          </span>
+        </div>
         <div
           class="shortcuts-list shortcuts-list--gutter u-w-100 u-mh-auto u-mv-3 u-mv-2-t u-flex-justify-center"
         >
           <span
-            class="MuiBadge-root shortcut-badge--compact"
+            class="MuiBadge-root shortcut-badge--compact css-63ezxx-MuiBadge-root"
           >
             <a
-              class="MuiTypography-root MuiLink-root MuiLink-underlineNone scale-hover MuiTypography-colorPrimary"
+              class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone scale-hover css-1o0kfx0-MuiTypography-root-MuiLink-root"
               href="#"
               rel="noopener noreferrer"
               target="_blank"
             >
               <div
-                class="makeStyles-tileWrapper-118"
+                class="makeStyles-tileWrapper-11"
                 data-testid="square-app-icon"
               >
                 <span
@@ -822,7 +859,7 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                     class="MuiBadge-root styles__SquareAppIcon-wrapper___3aoSx styles__SquareAppIcon-wrapper--light___AqjR- undefined"
                   >
                     <h2
-                      class="MuiTypography-root makeStyles-letter-116 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                      class="MuiTypography-root makeStyles-letter-9 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                     >
                       B
                     </h2>
@@ -838,7 +875,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                       style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                     >
                       <svg
+                        aria-hidden="true"
                         class="twake-icon"
+                        focusable="false"
                         height="10"
                         viewBox="0 0 16 16"
                         width="10"
@@ -852,46 +891,40 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                   </span>
                 </span>
                 <h6
-                  class="MuiTypography-root makeStyles-name-114 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                  class="MuiTypography-root makeStyles-name-7 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                 >
                   b
                 </h6>
               </div>
             </a>
             <span
-              class="MuiBadge-badge badgeSizeLarge MuiBadge-anchorOriginTopRightRectangular"
+              aria-hidden="false"
+              class="MuiBadge-badge MuiBadge-standard MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightRectangular MuiBadge-overlapRectangular css-1matize-MuiBadge-badge"
+              style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"
             >
               <button
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="Shortcut actions"
-                class="MuiButtonBase-root MuiIconButton-root shortcut-actions-menu small"
+                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall shortcut-actions-menu css-1cgz8v5-MuiButtonBase-root-MuiIconButton-root"
                 tabindex="0"
                 type="button"
               >
-                <span
-                  class="MuiIconButton-label"
+                <svg
+                  aria-hidden="true"
+                  class="twake-icon"
+                  focusable="false"
+                  height="16"
+                  style="transform: rotate(90deg);"
+                  viewBox="0 0 16 4"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <svg
-                    class="twake-icon"
-                    height="16"
-                    style="transform: rotate(90deg);"
-                    viewBox="0 0 16 4"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-                    />
-                  </svg>
-                </span>
-                <span
-                  class="MuiTouchRipple-root"
-                />
+                  <path
+                    d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                  />
+                </svg>
               </button>
-              <div
-                class="TwakeTheme--light u-dc"
-              />
             </span>
           </span>
         </div>
@@ -899,25 +932,35 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
       <div
         class="shortcuts-list-wrapper u-m-auto u-w-100"
       >
-        <h6
-          class="MuiTypography-root styles__divider___SuA5q u-mv-0 MuiTypography-subtitle2 MuiTypography-colorTextPrimary"
+        <div
+          aria-orientation="horizontal"
+          class="MuiDivider-root MuiDivider-fullWidth MuiDivider-withChildren MuiDivider-textAlignLeft u-mv-0 css-12r2z62-MuiDivider-root"
+          role="separator"
         >
-          c
-        </h6>
+          <span
+            class="MuiDivider-wrapper css-1f3qasw-MuiDivider-wrapper"
+          >
+            <h6
+              class="MuiTypography-root MuiTypography-subtitle2 css-1op0n6e-MuiTypography-root"
+            >
+              c
+            </h6>
+          </span>
+        </div>
         <div
           class="shortcuts-list shortcuts-list--gutter u-w-100 u-mh-auto u-mv-3 u-mv-2-t u-flex-justify-center"
         >
           <span
-            class="MuiBadge-root shortcut-badge--compact"
+            class="MuiBadge-root shortcut-badge--compact css-63ezxx-MuiBadge-root"
           >
             <a
-              class="MuiTypography-root MuiLink-root MuiLink-underlineNone scale-hover MuiTypography-colorPrimary"
+              class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone scale-hover css-1o0kfx0-MuiTypography-root-MuiLink-root"
               href="#"
               rel="noopener noreferrer"
               target="_blank"
             >
               <div
-                class="makeStyles-tileWrapper-118"
+                class="makeStyles-tileWrapper-11"
                 data-testid="square-app-icon"
               >
                 <span
@@ -927,7 +970,7 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                     class="MuiBadge-root styles__SquareAppIcon-wrapper___3aoSx styles__SquareAppIcon-wrapper--light___AqjR- undefined"
                   >
                     <h2
-                      class="MuiTypography-root makeStyles-letter-116 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                      class="MuiTypography-root makeStyles-letter-9 MuiTypography-h2 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                     >
                       D
                     </h2>
@@ -943,7 +986,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                       style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                     >
                       <svg
+                        aria-hidden="true"
                         class="twake-icon"
+                        focusable="false"
                         height="10"
                         viewBox="0 0 16 16"
                         width="10"
@@ -957,46 +1002,40 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                   </span>
                 </span>
                 <h6
-                  class="MuiTypography-root makeStyles-name-114 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
+                  class="MuiTypography-root makeStyles-name-7 u-spacellipsis MuiTypography-h6 MuiTypography-colorTextPrimary MuiTypography-alignCenter"
                 >
                   d
                 </h6>
               </div>
             </a>
             <span
-              class="MuiBadge-badge badgeSizeLarge MuiBadge-anchorOriginTopRightRectangular"
+              aria-hidden="false"
+              class="MuiBadge-badge MuiBadge-standard MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightRectangular MuiBadge-overlapRectangular css-1matize-MuiBadge-badge"
+              style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"
             >
               <button
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="Shortcut actions"
-                class="MuiButtonBase-root MuiIconButton-root shortcut-actions-menu small"
+                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall shortcut-actions-menu css-1cgz8v5-MuiButtonBase-root-MuiIconButton-root"
                 tabindex="0"
                 type="button"
               >
-                <span
-                  class="MuiIconButton-label"
+                <svg
+                  aria-hidden="true"
+                  class="twake-icon"
+                  focusable="false"
+                  height="16"
+                  style="transform: rotate(90deg);"
+                  viewBox="0 0 16 4"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <svg
-                    class="twake-icon"
-                    height="16"
-                    style="transform: rotate(90deg);"
-                    viewBox="0 0 16 4"
-                    width="16"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-                    />
-                  </svg>
-                </span>
-                <span
-                  class="MuiTouchRipple-root"
-                />
+                  <path
+                    d="M2 0C.9 0 0 .9 0 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2M8 0C6.9 0 6 .9 6 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                  />
+                </svg>
               </button>
-              <div
-                class="TwakeTheme--light u-dc"
-              />
             </span>
           </span>
         </div>

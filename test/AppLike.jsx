@@ -6,14 +6,13 @@ import { createStore } from 'redux'
 import { CozyProvider } from 'cozy-client'
 import { createMockClient } from 'cozy-client/dist/mock'
 import SharingContext from 'cozy-sharing/dist/context'
-import AlertProvider from 'cozy-ui/transpiled/react/providers/Alert'
-import { BreakpointsProvider } from 'cozy-ui/transpiled/react/providers/Breakpoints'
-import CozyTheme from 'cozy-ui/transpiled/react/providers/CozyTheme'
 import I18n from 'twake-i18n'
 
 import enLocale from '../src/locales/en.json'
 
 import { BackupDataProvider } from '@/components/BackupNotification/useBackupData'
+import { CozyLibsProviders } from '@/components/CozyLibsProviders'
+import { TwakeThemeProvider } from '@/components/TwakeThemeProvider'
 
 const fakeDefaultReduxState = {
   apps: [{ slug: 'drive', links: { related: '' } }],
@@ -50,23 +49,19 @@ class AppLike extends React.Component {
 
   render() {
     return (
-      <BreakpointsProvider>
-        <CozyProvider client={this.props.client || defaultClient}>
+      <CozyProvider client={this.props.client || defaultClient}>
+        <CozyLibsProviders>
           <SharingContext.Provider value={mockSharingContextValue}>
-            <CozyTheme>
-              <AlertProvider>
-                <ReduxProvider store={this.props.store || defaultClient.store}>
-                  <I18n dictRequire={() => enLocale} lang="en">
-                    <BackupDataProvider>
-                      {this.props.children}
-                    </BackupDataProvider>
-                  </I18n>
-                </ReduxProvider>
-              </AlertProvider>
-            </CozyTheme>
+            <ReduxProvider store={this.props.store || defaultClient.store}>
+              <I18n dictRequire={() => enLocale} lang="en">
+                <TwakeThemeProvider>
+                  <BackupDataProvider>{this.props.children}</BackupDataProvider>
+                </TwakeThemeProvider>
+              </I18n>
+            </ReduxProvider>
           </SharingContext.Provider>
-        </CozyProvider>
-      </BreakpointsProvider>
+        </CozyLibsProviders>
+      </CozyProvider>
     )
   }
 }

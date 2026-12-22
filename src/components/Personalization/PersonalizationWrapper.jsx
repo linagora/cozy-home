@@ -1,15 +1,18 @@
-import { Grow, Popper, ClickAwayListener } from '@material-ui/core'
 import cx from 'classnames'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import { Icon, Pen } from '@linagora/twake-icons'
+import {
+  BottomSheet,
+  BottomSheetItem,
+  ClickAwayListener,
+  Fab,
+  Grow,
+  Paper,
+  Popper,
+  useBreakpoints
+} from '@linagora/twake-mui'
 import flag from 'cozy-flags'
-import BottomSheet, {
-  BottomSheetItem
-} from 'cozy-ui/transpiled/react/BottomSheet'
-import Fab from 'cozy-ui/transpiled/react/Fab'
-import Paper from 'cozy-ui/transpiled/react/Paper'
-import useBreakpoints from 'cozy-ui/transpiled/react/providers/Breakpoints'
 import { useI18n } from 'twake-i18n'
 
 import styles from './Personalization.styl'
@@ -117,7 +120,7 @@ export const PersonalizationWrapper = () => {
           transition
           className={styles['personalize-popper']}
           placement="bottom-end"
-          modifiers={{ offset: { offset: '0,8' } }}
+          modifiers={[{ name: 'offset', options: { offset: [0, 8] } }]}
         >
           {({ TransitionProps }) => (
             <ClickAwayListener onClickAway={handleClickAway}>

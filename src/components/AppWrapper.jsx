@@ -15,14 +15,13 @@ import flag from 'cozy-flags'
 import { useWebviewIntent } from 'cozy-intent'
 import { RealtimePlugin } from 'cozy-realtime'
 import SharingProvider from 'cozy-sharing'
-import AlertProvider from 'cozy-ui/transpiled/react/providers/Alert'
-import { BreakpointsProvider } from 'cozy-ui/transpiled/react/providers/Breakpoints'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 import I18n from 'twake-i18n'
 
 import schema from '../schema'
 import { ConditionalWrapper } from './ConditionalWrapper'
+import { CozyLibsProviders } from './CozyLibsProviders'
 import { SectionsProvider } from './Sections/SectionsContext'
+import { TwakeThemeProvider } from './TwakeThemeProvider'
 
 import { WallPaperProvider } from '@/hooks/useWallpaperContext'
 import configureStore from '@/store/configureStore'
@@ -88,14 +87,6 @@ const Inner = ({ children, lang, context }) => (
   </I18n>
 )
 
-const ThemeProvider = ({ children }) => {
-  return (
-    <CozyTheme className="u-flex u-flex-column u-w-100 u-miw-100 u-flex-items-center">
-      {children}
-    </CozyTheme>
-  )
-}
-
 /**
  * Setups the app context and creates all context providers and wrappers
  * for an app
@@ -122,34 +113,32 @@ const AppWrapper = ({ children }) => {
   return (
     <AppContext.Provider value={appContext}>
       <CozyProvider client={cozyClient}>
-        <BreakpointsProvider>
+        <CozyLibsProviders>
           <SharingProvider doctype="io.cozy.files" documentType="Files">
             <DataProxyProvider>
               <WallPaperProvider>
-                <CozyTheme>
-                  <ThemeProvider>
-                    <AlertProvider>
-                      <ReduxProvider store={store}>
-                        <ConditionalWrapper
-                          condition={persistor}
-                          wrapper={children => (
-                            <PersistGate loading={null} persistor={persistor}>
-                              {children}
-                            </PersistGate>
-                          )}
-                        >
-                          <Inner lang={lang} context={context}>
+                <div className="u-flex u-flex-column u-w-100 u-miw-100 u-flex-items-center">
+                  <TwakeThemeProvider>
+                    <ReduxProvider store={store}>
+                      <ConditionalWrapper
+                        condition={persistor}
+                        wrapper={children => (
+                          <PersistGate loading={null} persistor={persistor}>
                             {children}
-                          </Inner>
-                        </ConditionalWrapper>
-                      </ReduxProvider>
-                    </AlertProvider>
-                  </ThemeProvider>
-                </CozyTheme>
+                          </PersistGate>
+                        )}
+                      >
+                        <Inner lang={lang} context={context}>
+                          {children}
+                        </Inner>
+                      </ConditionalWrapper>
+                    </ReduxProvider>
+                  </TwakeThemeProvider>
+                </div>
               </WallPaperProvider>
             </DataProxyProvider>
           </SharingProvider>
-        </BreakpointsProvider>
+        </CozyLibsProviders>
       </CozyProvider>
     </AppContext.Provider>
   )
