@@ -33,11 +33,14 @@ const ColorSchemeSync = ({ scheme }) => {
 // which the screens of the cozy libraries, styled by cozy-ui, are drawn on
 export const TwakeThemeProvider = ({ children }) => {
   const { type } = useCozyTheme()
-  const mode = type === 'dark' ? 'dark' : 'light'
+  // cozy-ui returns as is what localStorage holds: only pass on a known scheme
+  const scheme = ['light', 'dark', 'contrast'].includes(type) ? type : 'light'
+  // High contrast is not a mode of its own, but a light scheme
+  const mode = scheme === 'dark' ? 'dark' : 'light'
 
   return (
     <ThemeProvider theme={appTheme} defaultMode={mode}>
-      <ColorSchemeSync scheme={mode} />
+      <ColorSchemeSync scheme={scheme} />
       <AlertProvider>{children}</AlertProvider>
     </ThemeProvider>
   )
