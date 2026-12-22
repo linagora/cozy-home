@@ -2,8 +2,8 @@ import cx from 'classnames'
 import React from 'react'
 
 import { Icon, Cross } from '@linagora/twake-icons'
+import { IconButton } from '@linagora/twake-mui'
 import { useClient } from 'cozy-client'
-import IconButton from 'cozy-ui/transpiled/react/IconButton'
 import { useI18n } from 'twake-i18n'
 
 import styles from './Personalization.styl'
