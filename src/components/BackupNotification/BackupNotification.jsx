@@ -70,6 +70,7 @@ const BackupNotification = () => {
         {({ onClick, href }) => (
           <div className={styles['backup-notification-wrapper']}>
             <ListItem
+              component="div"
               disablePadding
               secondaryAction={
                 <IconButton
