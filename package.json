@@ -36,7 +36,13 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@linagora/twake-icons": "^2.13.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@linagora/twake-css": "1.4.0",
+    "@linagora/twake-icons": "^3.5.0",
+    "@linagora/twake-mui": "23.5.1",
+    "@mui/lab": "9.0.0-beta.11",
+    "@mui/material": "^9.6.0",
     "@sentry/react": "7.119.1",
     "cozy-bar": "^38.2.0",
     "cozy-client": "^60.40.0",
@@ -78,7 +84,7 @@
     "redux-thunk": "2.3.0",
     "reselect": "^4.1.8",
     "rooks": "7.14.1",
-    "twake-i18n": "^0.7.0"
+    "twake-i18n": "^0.7.1"
   },
   "devDependencies": {
     "@jest/environment-jsdom-abstract": "^30.5.2",

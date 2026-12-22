@@ -55,7 +55,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                         style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                       >
                         <svg
+                          aria-hidden="true"
                           class="twake-icon"
+                          focusable="false"
                           height="10"
                           viewBox="0 0 16 16"
                           width="10"
@@ -90,7 +92,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                     class="MuiIconButton-label"
                   >
                     <svg
+                      aria-hidden="true"
                       class="twake-icon"
+                      focusable="false"
                       height="16"
                       style="transform: rotate(90deg);"
                       viewBox="0 0 16 4"
@@ -145,7 +149,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
               class="MuiListItemIcon-root-60 cozyListItemIcon"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -179,7 +185,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
               class="MuiListItemIcon-root-60 cozyListItemIcon"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -262,7 +270,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                       style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                     >
                       <svg
+                        aria-hidden="true"
                         class="twake-icon"
+                        focusable="false"
                         height="10"
                         viewBox="0 0 16 16"
                         width="10"
@@ -297,7 +307,9 @@ exports[`Shortcuts Should display a shortcut directory with its files 1`] = `
                   class="MuiIconButton-label"
                 >
                   <svg
+                    aria-hidden="true"
                     class="twake-icon"
+                    focusable="false"
                     height="16"
                     style="transform: rotate(90deg);"
                     viewBox="0 0 16 4"
@@ -431,7 +443,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                         style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                       >
                         <svg
+                          aria-hidden="true"
                           class="twake-icon"
+                          focusable="false"
                           height="10"
                           viewBox="0 0 16 16"
                           width="10"
@@ -466,7 +480,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                     class="MuiIconButton-label"
                   >
                     <svg
+                      aria-hidden="true"
                       class="twake-icon"
+                      focusable="false"
                       height="16"
                       style="transform: rotate(90deg);"
                       viewBox="0 0 16 4"
@@ -536,7 +552,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                         style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                       >
                         <svg
+                          aria-hidden="true"
                           class="twake-icon"
+                          focusable="false"
                           height="10"
                           viewBox="0 0 16 16"
                           width="10"
@@ -571,7 +589,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                     class="MuiIconButton-label"
                   >
                     <svg
+                      aria-hidden="true"
                       class="twake-icon"
+                      focusable="false"
                       height="16"
                       style="transform: rotate(90deg);"
                       viewBox="0 0 16 4"
@@ -626,7 +646,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               class="MuiListItemIcon-root-177 cozyListItemIcon"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -660,7 +682,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               class="MuiListItemIcon-root-177 cozyListItemIcon"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -721,7 +745,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               class="MuiListItemIcon-root-266 cozyListItemIcon"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -755,7 +781,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
               class="MuiListItemIcon-root-266 cozyListItemIcon"
             >
               <svg
+                aria-hidden="true"
                 class="twake-icon"
+                focusable="false"
                 height="16"
                 viewBox="0 0 16 16"
                 width="16"
@@ -838,7 +866,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                       style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                     >
                       <svg
+                        aria-hidden="true"
                         class="twake-icon"
+                        focusable="false"
                         height="10"
                         viewBox="0 0 16 16"
                         width="10"
@@ -873,7 +903,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                   class="MuiIconButton-label"
                 >
                   <svg
+                    aria-hidden="true"
                     class="twake-icon"
+                    focusable="false"
                     height="16"
                     style="transform: rotate(90deg);"
                     viewBox="0 0 16 4"
@@ -943,7 +975,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                       style="background-color: var(--paperBackgroundColor); color: var(--iconTextColor); box-shadow: var(--shadow3);"
                     >
                       <svg
+                        aria-hidden="true"
                         class="twake-icon"
+                        focusable="false"
                         height="10"
                         viewBox="0 0 16 16"
                         width="10"
@@ -978,7 +1012,9 @@ exports[`Shortcuts Should display multiple sections for multiple directories 1`]
                   class="MuiIconButton-label"
                 >
                   <svg
+                    aria-hidden="true"
                     class="twake-icon"
+                    focusable="false"
                     height="16"
                     style="transform: rotate(90deg);"
                     viewBox="0 0 16 4"
