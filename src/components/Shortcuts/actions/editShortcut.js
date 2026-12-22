@@ -1,5 +1,5 @@
 import { Pen } from '@linagora/twake-icons'
-import { makeAction } from 'cozy-ui/transpiled/react/ActionsMenu/Actions/makeAction'
+import { makeAction } from '@linagora/twake-mui'
 
 export const editShortcut = ({ showEditModal, t }) => {
   const label = t('shortcut.edit')

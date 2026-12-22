@@ -1,9 +1,8 @@
 import React from 'react'
 
+import { ShortcutDialog } from '@linagora/twake-mui'
 import { Q, useClient } from 'cozy-client'
 import log from 'cozy-logger'
-import { ShortcutDialog } from 'cozy-ui/transpiled/react/CozyDialogs'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 
 import {
   SHORTCUT_MIME_TYPE,
@@ -62,13 +61,7 @@ const ShortcutEditModal = ({ file, shortcutInfos, onClose }) => {
   }
 
   return (
-    <CozyTheme>
-      <ShortcutDialog
-        shortcut={shortcutData}
-        onSave={onSave}
-        onClose={onClose}
-      />
-    </CozyTheme>
+    <ShortcutDialog shortcut={shortcutData} onSave={onSave} onClose={onClose} />
   )
 }
 
