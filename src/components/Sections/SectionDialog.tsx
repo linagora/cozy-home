@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { Dialog } from 'cozy-ui/transpiled/react/CozyDialogs'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 
 import { SectionHeader } from '@/components/Sections/SectionHeader'
 import { SectionBody } from '@/components/Sections/SectionView'
@@ -30,24 +29,22 @@ const SectionDialog = (): JSX.Element | null => {
   if (!section) return null
 
   return (
-    <CozyTheme>
-      <Dialog
-        content={<SectionBody section={section} />}
-        fullScreen={false}
-        open
-        size="large"
-        title={
-          <SectionHeader
-            section={section}
-            anchorRef={anchorRef}
-            toggleMenu={toggleMenu}
-            menuState={menuState}
-          />
-        }
-        onClose={handleGoBack}
-        fullWidth
-      />
-    </CozyTheme>
+    <Dialog
+      content={<SectionBody section={section} />}
+      fullScreen={false}
+      open
+      size="large"
+      title={
+        <SectionHeader
+          section={section}
+          anchorRef={anchorRef}
+          toggleMenu={toggleMenu}
+          menuState={menuState}
+        />
+      }
+      onClose={handleGoBack}
+      fullWidth
+    />
   )
 }
 

@@ -5,7 +5,6 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { HarvestRoutes } from 'cozy-harvest-lib'
 import datacardOptions from 'cozy-harvest-lib/dist/datacards/datacardOptions'
 import log from 'cozy-logger'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 
 import { getKonnector } from '@/ducks/konnectors'
 import { getTriggersByKonnector } from '@/reducers'
@@ -31,15 +30,13 @@ export const StatelessKonnector = ({ konnector, triggers, slug }) => {
   }
 
   return (
-    <CozyTheme>
-      <HarvestRoutes
-        datacardOptions={datacardOptions}
-        konnector={konnectorWithTriggers}
-        konnectorRoot={`/connected/${konnectorSlug}`}
-        konnectorSlug={konnectorSlug}
-        onDismiss={onDismiss}
-      />
-    </CozyTheme>
+    <HarvestRoutes
+      datacardOptions={datacardOptions}
+      konnector={konnectorWithTriggers}
+      konnectorRoot={`/connected/${konnectorSlug}`}
+      konnectorSlug={konnectorSlug}
+      onDismiss={onDismiss}
+    />
   )
 }
 

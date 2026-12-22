@@ -5,7 +5,6 @@ import { useClient } from 'cozy-client'
 import { HarvestRoutes } from 'cozy-harvest-lib'
 import datacardOptions from 'cozy-harvest-lib/dist/datacards/datacardOptions'
 import Intents from 'cozy-interapp'
-import CozyTheme from 'cozy-ui/transpiled/react/providers/CozyTheme'
 
 export const KonnectorRoutes = ({ intentData, intentId }) => {
   const { konnectorSlug } = useParams()
@@ -22,15 +21,13 @@ export const KonnectorRoutes = ({ intentData, intentId }) => {
   }, [])
 
   return (
-    <CozyTheme>
-      <HarvestRoutes
-        konnectorRoot={`/${konnectorSlug}`}
-        konnectorSlug={konnectorSlug}
-        onDismiss={() => (service ? service.cancel() : undefined)}
-        datacardOptions={datacardOptions}
-        intentData={intentData}
-        intentId={intentId}
-      />
-    </CozyTheme>
+    <HarvestRoutes
+      konnectorRoot={`/${konnectorSlug}`}
+      konnectorSlug={konnectorSlug}
+      onDismiss={() => (service ? service.cancel() : undefined)}
+      datacardOptions={datacardOptions}
+      intentData={intentData}
+      intentId={intentId}
+    />
   )
 }

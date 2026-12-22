@@ -3,7 +3,6 @@ import React, { Component } from 'react'
 import { withClient } from 'cozy-client'
 import Intents from 'cozy-interapp'
 import Spinner from 'cozy-ui/transpiled/react/Spinner'
-import CozyTheme from 'cozy-ui-plus/dist/providers/CozyTheme'
 import { translate } from 'twake-i18n'
 
 import appEntryPoint from '@/components/appEntryPoint'
@@ -70,36 +69,34 @@ class IntentHandler extends Component {
       )
 
     return (
-      <CozyTheme className="u-pos-absolute">
-        <div className="coz-service">
-          {isInitializing && (
-            <div className="coz-service-loading">
-              <Spinner size="xxlarge" />
-            </div>
-          )}
-          {error && (
-            <div className="coz-error coz-service-error">
-              <p>{t(error.message)}</p>
-              <p>{t('intent.service.error.cause', { error: error.reason })}</p>
-            </div>
-          )}
-          {!isInitializing && !error && (
-            // Here we should render a component based on the intent action.
-            // For now, our action is only CREATE on io.cozy.accounts. So here
-            // we should render a component named CreateAccountService.
-            // IntentService is just here for legacy reason and should
-            // disappear.
-            // In the future we may test the intent action and render a
-            // specific component for every action.
-            <IntentService
-              data={service.getData()}
-              onTerminate={account => this.terminate(account)}
-              onCancel={() => this.cancel()}
-              service={service}
-            />
-          )}
-        </div>
-      </CozyTheme>
+      <div className="coz-service">
+        {isInitializing && (
+          <div className="coz-service-loading">
+            <Spinner size="xxlarge" />
+          </div>
+        )}
+        {error && (
+          <div className="coz-error coz-service-error">
+            <p>{t(error.message)}</p>
+            <p>{t('intent.service.error.cause', { error: error.reason })}</p>
+          </div>
+        )}
+        {!isInitializing && !error && (
+          // Here we should render a component based on the intent action.
+          // For now, our action is only CREATE on io.cozy.accounts. So here
+          // we should render a component named CreateAccountService.
+          // IntentService is just here for legacy reason and should
+          // disappear.
+          // In the future we may test the intent action and render a
+          // specific component for every action.
+          <IntentService
+            data={service.getData()}
+            onTerminate={account => this.terminate(account)}
+            onCancel={() => this.cancel()}
+            service={service}
+          />
+        )}
+      </div>
     )
   }
 }
