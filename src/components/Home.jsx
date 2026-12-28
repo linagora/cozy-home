@@ -17,6 +17,7 @@ import GroupedServices from '@/components/GroupedServices'
 import ScrollToTopOnMount from '@/components/ScrollToTopOnMount'
 import Services from '@/components/Services'
 import Shortcuts from '@/components/Shortcuts'
+import { Widgets } from '@/components/Widgets/Widgets'
 
 const Home = ({ wrapper }) => {
   const { pathname } = useLocation()
@@ -52,6 +53,7 @@ const Home = ({ wrapper }) => {
               )}
             </>
           )}
+          {flag('home.widgets.enabled') && <Widgets />}
         </div>
       </main>
       <Outlet />

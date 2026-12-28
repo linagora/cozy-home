@@ -625,5 +625,49 @@
     "dropped_over": "%{item} a été déposé sur %{target}.",
     "dropped": "%{item} a été déposé.",
     "cancelled": "Déplacement annulé. %{item} est revenu à sa place."
+  },
+  "widgets": {
+    "items": {
+      "upcoming": {
+        "title": "Événements à venir",
+        "description": "Aujourd'hui, la suite et le mois à venir"
+      },
+      "meetings": {
+        "title": "Réunions",
+        "description": "Rejoignez votre prochain appel en un clic"
+      },
+      "notes": {
+        "title": "Notes récentes",
+        "description": "Reprenez là où vous en étiez"
+      },
+      "quickCreate": {
+        "title": "Création rapide",
+        "description": "Créez un événement, une note ou un document"
+      },
+      "space": {
+        "title": "Espaces",
+        "description": "Vos espaces et leurs tâches en cours"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Vos derniers fichiers"
+      },
+      "shortcuts": {
+        "title": "Raccourcis",
+        "description": "Les liens que vous utilisez le plus"
+      },
+      "messages": {
+        "title": "Derniers messages",
+        "description": "Discussions non lues et mentions"
+      },
+      "emails": {
+        "title": "Derniers e-mails",
+        "description": "Les derniers messages de votre boîte de réception"
+      },
+      "tasks": {
+        "title": "Tâches",
+        "description": "Vos prochaines tâches et priorités"
+      }
+    }
   }
 }

@@ -625,5 +625,49 @@
     "dropped_over": "%{item} was dropped over %{target}.",
     "dropped": "%{item} was dropped.",
     "cancelled": "Moving was cancelled. %{item} went back to its place."
+  },
+  "widgets": {
+    "items": {
+      "upcoming": {
+        "title": "Upcoming events",
+        "description": "Today, up next and the month ahead"
+      },
+      "meetings": {
+        "title": "Meetings",
+        "description": "Join your next call in one click"
+      },
+      "notes": {
+        "title": "Recent notes",
+        "description": "Pick up where you left off"
+      },
+      "quickCreate": {
+        "title": "Quick create",
+        "description": "Start an event, a note or a document"
+      },
+      "space": {
+        "title": "Space",
+        "description": "Your spaces and their open tasks"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Your latest files"
+      },
+      "shortcuts": {
+        "title": "Shortcuts",
+        "description": "The links you use the most"
+      },
+      "messages": {
+        "title": "Latest messages",
+        "description": "Unread chats and mentions"
+      },
+      "emails": {
+        "title": "Last emails",
+        "description": "Latest messages in your inbox"
+      },
+      "tasks": {
+        "title": "Tasks",
+        "description": "Your upcoming tasks and priorities"
+      }
+    }
   }
 }

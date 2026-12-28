@@ -625,5 +625,49 @@
     "dropped_over": "%{item} đã được thả lên %{target}.",
     "dropped": "Đã thả %{item}.",
     "cancelled": "Đã hủy di chuyển. %{item} đã trở về vị trí cũ."
+  },
+  "widgets": {
+    "items": {
+      "upcoming": {
+        "title": "Sự kiện sắp tới",
+        "description": "Hôm nay, tiếp theo và cả tháng tới"
+      },
+      "meetings": {
+        "title": "Cuộc họp",
+        "description": "Tham gia cuộc gọi tiếp theo chỉ với một cú nhấp"
+      },
+      "notes": {
+        "title": "Ghi chú gần đây",
+        "description": "Tiếp tục từ nơi bạn đã dừng"
+      },
+      "quickCreate": {
+        "title": "Tạo nhanh",
+        "description": "Tạo sự kiện, ghi chú hoặc tài liệu"
+      },
+      "space": {
+        "title": "Không gian",
+        "description": "Các không gian và công việc đang mở"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Các tệp mới nhất của bạn"
+      },
+      "shortcuts": {
+        "title": "Lối tắt",
+        "description": "Các liên kết bạn dùng nhiều nhất"
+      },
+      "messages": {
+        "title": "Tin nhắn mới nhất",
+        "description": "Trò chuyện chưa đọc và lượt nhắc đến"
+      },
+      "emails": {
+        "title": "Email mới nhất",
+        "description": "Thư mới nhất trong hộp thư đến"
+      },
+      "tasks": {
+        "title": "Công việc",
+        "description": "Công việc sắp tới và ưu tiên của bạn"
+      }
+    }
   }
 }
