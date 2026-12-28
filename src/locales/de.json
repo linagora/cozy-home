@@ -627,6 +627,27 @@
     "cancelled": "Verschieben abgebrochen. %{item} ist wieder an seinem Platz."
   },
   "widgets": {
+    "manage": "Widgets verwalten",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Widgets auf Ihrer Startseite hinzufügen, entfernen und anordnen.",
+      "search": "Widgets suchen",
+      "builtIn": "Integrierte Widgets",
+      "create": "Erstellen",
+      "add": "Hinzufügen",
+      "added": "Hinzugefügt",
+      "addLabel": "%{title} zur Startseite hinzufügen",
+      "removeLabel": "%{title} von der Startseite entfernen",
+      "close": "Schließen",
+      "noResult": "Kein Widget entspricht Ihrer Suche."
+    },
+    "categories": {
+      "all": "Alle",
+      "calendar": "Kalender",
+      "communication": "Kommunikation",
+      "productivity": "Produktivität",
+      "organization": "Organisation"
+    },
     "items": {
       "upcoming": {
         "title": "Anstehende Termine",

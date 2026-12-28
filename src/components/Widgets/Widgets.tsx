@@ -2,13 +2,15 @@ import React from 'react'
 
 import { Box, Divider } from '@mui/material'
 
-import { Icon } from '@linagora/twake-icons'
+import { Icon, Mosaic } from '@linagora/twake-icons'
 import {
+  Button,
   Widget,
   WidgetBoard,
   WidgetMoveOption,
   WidgetRemoveOption
 } from '@linagora/twake-mui'
+import flag from 'cozy-flags'
 import { useI18n } from 'twake-i18n'
 
 import { WidgetPlaceholder } from './WidgetPlaceholder'
@@ -24,7 +26,7 @@ export const Widgets = (): JSX.Element | null => {
   const widgets = useWidgets()
   if (!widgets) return null
 
-  const { order, setOrder, sizes, setSize, remove } = widgets
+  const { order, setOrder, sizes, setSize, remove, openGallery } = widgets
 
   const renderWidget = (id: string): JSX.Element | null => {
     const widget = WIDGETS.find(other => other.id === id)
@@ -57,6 +59,18 @@ export const Widgets = (): JSX.Element | null => {
         onOrderChange={setOrder}
         renderWidget={renderWidget}
       />
+      {/* Else the edit home panel, that offers it, is not displayed */}
+      {!flag('home.wallpaper-personalization.enabled') && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+          <Button
+            variant="outlined"
+            startIcon={<Icon icon={Mosaic} />}
+            onClick={openGallery}
+          >
+            {t('widgets.manage')}
+          </Button>
+        </Box>
+      )}
     </Box>
   )
 }

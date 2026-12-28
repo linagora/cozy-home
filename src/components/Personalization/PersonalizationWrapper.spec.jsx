@@ -6,12 +6,21 @@ import { PersonalizationWrapper } from './PersonalizationWrapper'
 import AppLike from '@/test/AppLike'
 
 jest.mock('./PersonalizationModal', () => ({
-  PersonalizationModal: ({ onClose }) => (
-    <button type="button" onClick={onClose}>
-      Close panel
-    </button>
+  PersonalizationModal: ({ onClose, onManageWidgets }) => (
+    <>
+      <button type="button" onClick={onClose}>
+        Close panel
+      </button>
+      <button type="button" onClick={onManageWidgets}>
+        Manage widgets
+      </button>
+    </>
   )
 }))
+jest.mock('@/components/Widgets/WidgetsProvider', () => ({
+  useWidgets: () => ({ openGallery: mockOpenGallery })
+}))
+const mockOpenGallery = jest.fn()
 jest.mock('@linagora/twake-mui', () => ({
   ...jest.requireActual('@linagora/twake-mui'),
   useBreakpoints: () => ({ isMobile: false })
@@ -86,5 +95,16 @@ describe('PersonalizationWrapper', () => {
     flush()
     expect(panel()).not.toBeInTheDocument()
     expect(pen).toHaveFocus()
+  })
+
+  it('closes the panel to open the widgets gallery', () => {
+    setup()
+    userClick(screen.getByRole('button', { name: 'Personalize' }))
+    flush()
+
+    userClick(screen.getByRole('button', { name: 'Manage widgets' }))
+    flush()
+    expect(mockOpenGallery).toHaveBeenCalled()
+    expect(panel()).not.toBeInTheDocument()
   })
 })

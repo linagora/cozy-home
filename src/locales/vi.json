@@ -627,6 +627,27 @@
     "cancelled": "Đã hủy di chuyển. %{item} đã trở về vị trí cũ."
   },
   "widgets": {
+    "manage": "Quản lý tiện ích",
+    "gallery": {
+      "title": "Tiện ích",
+      "subtitle": "Thêm, xóa và sắp xếp tiện ích trên trang chủ của bạn.",
+      "search": "Tìm tiện ích",
+      "builtIn": "Tiện ích có sẵn",
+      "create": "Tạo",
+      "add": "Thêm",
+      "added": "Đã thêm",
+      "addLabel": "Thêm %{title} vào trang chủ",
+      "removeLabel": "Xóa %{title} khỏi trang chủ",
+      "close": "Đóng",
+      "noResult": "Không có tiện ích nào phù hợp với tìm kiếm."
+    },
+    "categories": {
+      "all": "Tất cả",
+      "calendar": "Lịch",
+      "communication": "Liên lạc",
+      "productivity": "Năng suất",
+      "organization": "Tổ chức"
+    },
     "items": {
       "upcoming": {
         "title": "Sự kiện sắp tới",

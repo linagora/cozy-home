@@ -613,6 +613,27 @@
     }
   },
   "widgets": {
+    "manage": "Widgets beheren",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Voeg widgets toe aan je startpagina, verwijder ze en rangschik ze.",
+      "search": "Widgets zoeken",
+      "builtIn": "Ingebouwde widgets",
+      "create": "Maken",
+      "add": "Toevoegen",
+      "added": "Toegevoegd",
+      "addLabel": "%{title} aan de startpagina toevoegen",
+      "removeLabel": "%{title} van de startpagina verwijderen",
+      "close": "Sluiten",
+      "noResult": "Geen widget komt overeen met je zoekopdracht."
+    },
+    "categories": {
+      "all": "Alle",
+      "calendar": "Agenda",
+      "communication": "Communicatie",
+      "productivity": "Productiviteit",
+      "organization": "Organisatie"
+    },
     "items": {
       "upcoming": {
         "title": "Aankomende afspraken",

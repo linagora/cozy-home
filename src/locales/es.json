@@ -627,6 +627,27 @@
     "cancelled": "Movimiento cancelado. %{item} ha vuelto a su lugar."
   },
   "widgets": {
+    "manage": "Gestionar widgets",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Añada, quite y organice widgets en su página de inicio.",
+      "search": "Buscar widgets",
+      "builtIn": "Widgets integrados",
+      "create": "Crear",
+      "add": "Añadir",
+      "added": "Añadido",
+      "addLabel": "Añadir %{title} al inicio",
+      "removeLabel": "Quitar %{title} del inicio",
+      "close": "Cerrar",
+      "noResult": "Ningún widget coincide con su búsqueda."
+    },
+    "categories": {
+      "all": "Todos",
+      "calendar": "Calendario",
+      "communication": "Comunicación",
+      "productivity": "Productividad",
+      "organization": "Organización"
+    },
     "items": {
       "upcoming": {
         "title": "Próximos eventos",

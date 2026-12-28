@@ -18,6 +18,8 @@ import { useI18n } from 'twake-i18n'
 import styles from './Personalization.styl'
 import { PersonalizationModal } from './PersonalizationModal'
 
+import { useWidgets } from '@/components/Widgets/WidgetsProvider'
+
 export const PersonalizationWrapper = () => {
   const { isMobile } = useBreakpoints()
   const { t } = useI18n()
@@ -27,12 +29,22 @@ export const PersonalizationWrapper = () => {
     useState(false)
   const ref = useRef(null)
   const panelRef = useRef(null)
+  const widgets = useWidgets()
+  const hasWidgets = Boolean(widgets && flag('home.widgets.enabled'))
 
   const closeAppMenu = useCallback(({ restoreFocus = false } = {}) => {
     setOpenAppMenu(false)
     setIsPopperAnimationComplete(false)
     if (restoreFocus) ref.current?.focus()
   }, [])
+
+  // The gallery takes over the panel
+  const manageWidgets =
+    widgets &&
+    (() => {
+      closeAppMenu()
+      widgets.openGallery()
+    })
 
   const toggleAppMenu = () => {
     if (openAppMenu) {
@@ -102,8 +114,16 @@ export const PersonalizationWrapper = () => {
           backdrop
         >
           <BottomSheetItem disableGutters>
-            <div className={styles['personalize-bottomSheet-content']}>
-              <PersonalizationModal isAnimationComplete={true} />
+            <div
+              className={cx(styles['personalize-bottomSheet-content'], {
+                [styles['personalize-bottomSheet-content--withWidgets']]:
+                  hasWidgets
+              })}
+            >
+              <PersonalizationModal
+                isAnimationComplete={true}
+                onManageWidgets={manageWidgets}
+              />
             </div>
           </BottomSheetItem>
         </BottomSheet>
@@ -133,12 +153,20 @@ export const PersonalizationWrapper = () => {
                   <div
                     ref={panelRef}
                     tabIndex={-1}
-                    className={`${styles['personalize-modal-container']} u-bdrs-6 u-ov-hidden`}
+                    className={cx(
+                      styles['personalize-modal-container'],
+                      {
+                        [styles['personalize-modal-container--withWidgets']]:
+                          hasWidgets
+                      },
+                      'u-bdrs-6 u-ov-hidden'
+                    )}
                   >
                     <PersonalizationModal
                       isAnimationComplete={isPopperAnimationComplete}
                       showCloseButton
                       onClose={() => closeAppMenu({ restoreFocus: true })}
+                      onManageWidgets={manageWidgets}
                     />
                   </div>
                 </Paper>

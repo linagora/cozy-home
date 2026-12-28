@@ -627,6 +627,27 @@
     "cancelled": "Moving was cancelled. %{item} went back to its place."
   },
   "widgets": {
+    "manage": "Manage widgets",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Add, remove and arrange widgets on your home.",
+      "search": "Search widgets",
+      "builtIn": "Built-in widgets",
+      "create": "Create",
+      "add": "Add",
+      "added": "Added",
+      "addLabel": "Add %{title} to Home",
+      "removeLabel": "Remove %{title} from Home",
+      "close": "Close",
+      "noResult": "No widget matches your search."
+    },
+    "categories": {
+      "all": "All",
+      "calendar": "Calendar",
+      "communication": "Communication",
+      "productivity": "Productivity",
+      "organization": "Organization"
+    },
     "items": {
       "upcoming": {
         "title": "Upcoming events",

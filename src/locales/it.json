@@ -627,6 +627,27 @@
     "cancelled": "Spostamento annullato. %{item} è tornato al suo posto."
   },
   "widgets": {
+    "manage": "Gestisci widget",
+    "gallery": {
+      "title": "Widget",
+      "subtitle": "Aggiungi, rimuovi e organizza i widget nella tua home.",
+      "search": "Cerca widget",
+      "builtIn": "Widget integrati",
+      "create": "Crea",
+      "add": "Aggiungi",
+      "added": "Aggiunto",
+      "addLabel": "Aggiungi %{title} alla home",
+      "removeLabel": "Rimuovi %{title} dalla home",
+      "close": "Chiudi",
+      "noResult": "Nessun widget corrisponde alla ricerca."
+    },
+    "categories": {
+      "all": "Tutti",
+      "calendar": "Calendario",
+      "communication": "Comunicazione",
+      "productivity": "Produttività",
+      "organization": "Organizzazione"
+    },
     "items": {
       "upcoming": {
         "title": "Prossimi eventi",
