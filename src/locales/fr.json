@@ -625,5 +625,70 @@
     "dropped_over": "%{item} a été déposé sur %{target}.",
     "dropped": "%{item} a été déposé.",
     "cancelled": "Déplacement annulé. %{item} est revenu à sa place."
+  },
+  "widgets": {
+    "manage": "Gérer les widgets",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Ajoutez, retirez et organisez les widgets de votre accueil.",
+      "search": "Rechercher un widget",
+      "builtIn": "Widgets intégrés",
+      "create": "Créer",
+      "add": "Ajouter",
+      "added": "Ajouté",
+      "addLabel": "Ajouter %{title} à l'accueil",
+      "removeLabel": "Retirer %{title} de l'accueil",
+      "close": "Fermer",
+      "noResult": "Aucun widget ne correspond à votre recherche."
+    },
+    "categories": {
+      "all": "Tous",
+      "calendar": "Agenda",
+      "communication": "Communication",
+      "productivity": "Productivité",
+      "organization": "Organisation"
+    },
+    "items": {
+      "upcoming": {
+        "title": "Événements à venir",
+        "description": "Aujourd'hui, la suite et le mois à venir"
+      },
+      "meetings": {
+        "title": "Réunions",
+        "description": "Rejoignez votre prochain appel en un clic"
+      },
+      "notes": {
+        "title": "Notes récentes",
+        "description": "Reprenez là où vous en étiez"
+      },
+      "quickCreate": {
+        "title": "Création rapide",
+        "description": "Créez un événement, une note ou un document"
+      },
+      "space": {
+        "title": "Espaces",
+        "description": "Vos espaces et leurs tâches en cours"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Vos derniers fichiers"
+      },
+      "shortcuts": {
+        "title": "Raccourcis",
+        "description": "Les liens que vous utilisez le plus"
+      },
+      "messages": {
+        "title": "Derniers messages",
+        "description": "Discussions non lues et mentions"
+      },
+      "emails": {
+        "title": "Derniers e-mails",
+        "description": "Les derniers messages de votre boîte de réception"
+      },
+      "tasks": {
+        "title": "Tâches",
+        "description": "Vos prochaines tâches et priorités"
+      }
+    }
   }
 }

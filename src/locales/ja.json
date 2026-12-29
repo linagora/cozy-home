@@ -574,5 +574,70 @@
       "dark": "ダークテーマ",
       "auto": "システムのテーマ"
     }
+  },
+  "widgets": {
+    "manage": "ウィジェットを管理",
+    "gallery": {
+      "title": "ウィジェット",
+      "subtitle": "ホームのウィジェットを追加、削除、並べ替えできます。",
+      "search": "ウィジェットを検索",
+      "builtIn": "標準ウィジェット",
+      "create": "作成",
+      "add": "追加",
+      "added": "追加済み",
+      "addLabel": "%{title}をホームに追加",
+      "removeLabel": "%{title}をホームから削除",
+      "close": "閉じる",
+      "noResult": "検索に一致するウィジェットはありません。"
+    },
+    "categories": {
+      "all": "すべて",
+      "calendar": "カレンダー",
+      "communication": "コミュニケーション",
+      "productivity": "生産性",
+      "organization": "整理"
+    },
+    "items": {
+      "upcoming": {
+        "title": "今後の予定",
+        "description": "今日、次の予定、そして今後1か月"
+      },
+      "meetings": {
+        "title": "会議",
+        "description": "次の通話にワンクリックで参加"
+      },
+      "notes": {
+        "title": "最近のノート",
+        "description": "中断したところから再開"
+      },
+      "quickCreate": {
+        "title": "クイック作成",
+        "description": "予定、ノート、ドキュメントを作成"
+      },
+      "space": {
+        "title": "スペース",
+        "description": "スペースと未完了のタスク"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "最新のファイル"
+      },
+      "shortcuts": {
+        "title": "ショートカット",
+        "description": "よく使うリンク"
+      },
+      "messages": {
+        "title": "最新のメッセージ",
+        "description": "未読のチャットとメンション"
+      },
+      "emails": {
+        "title": "最新のメール",
+        "description": "受信トレイの新着メール"
+      },
+      "tasks": {
+        "title": "タスク",
+        "description": "今後のタスクと優先事項"
+      }
+    }
   }
 }

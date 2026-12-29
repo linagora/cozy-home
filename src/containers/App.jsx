@@ -27,6 +27,7 @@ import { Konnector } from '@/components/Konnector'
 import { MainView } from '@/components/MainView'
 import MoveModal from '@/components/MoveModal'
 import { PersonalizationWrapper } from '@/components/Personalization/PersonalizationWrapper'
+import { WidgetsProvider } from '@/components/Widgets/WidgetsProvider'
 import SectionDialog from '@/components/Sections/SectionDialog'
 import { formatShortcuts } from '@/components/Shortcuts/utils'
 import Spinner from '@/components/Spinner'
@@ -106,91 +107,93 @@ const App = () => {
   }
 
   return (
-    <BarProvider>
-      {/* u-bg-white avoids mix-blend-mode from home-custom-background to be linked to the background color of the body. Must not be responsive to the theme. */}
-      <Layout monoColumn className="u-bg-white">
-        <BarComponent
-          searchOptions={{ enabled: false }}
-          appIcon={IconCozyHome}
-          appTextIcon={() => (
-            <WorkplaceText style={{ height: 26, marginTop: 5 }} />
-          )}
-          componentsProps={{
-            Wrapper: { className: 'u-elevation-0 u-bg-transparent' },
-            BarLeft: { noCozyHome: !isMobile }
-          }}
-        />
-        <BackgroundContainer />
-        <ReloadFocus />
-        <MainView>
-          <BackupNotification />
-          <div
-            className="u-flex u-flex-column u-flex-content-start u-flex-content-stretch u-w-100 u-pos-relative u-m-auto"
-            ref={didInit ? div => setContentWrapper(div) : null}
-          >
-            <MoveModal />
-            <HeroHeader />
-            {hasError && (
-              <main className="u-flex u-flex-items-center u-flex-justify-center">
-                <Failure errorType="initial" />
-              </main>
+    <WidgetsProvider>
+      <BarProvider>
+        {/* u-bg-white avoids mix-blend-mode from home-custom-background to be linked to the background color of the body. Must not be responsive to the theme. */}
+        <Layout monoColumn className="u-bg-white">
+          <BarComponent
+            searchOptions={{ enabled: false }}
+            appIcon={IconCozyHome}
+            appTextIcon={() => (
+              <WorkplaceText style={{ height: 26, marginTop: 5 }} />
             )}
-            {isFetching && (
-              <main className="u-flex u-flex-items-center u-flex-justify-center">
-                <Spinner />
-              </main>
-            )}
-            {!isFetching && (
-              <>
-                <SentryRoutes>
-                  <Route
-                    path="/connected"
-                    element={
-                      <Home
-                        wrapper={contentWrapper}
-                        shortcutsDirectories={shortcutsDirectories}
-                      />
-                    }
-                  >
-                    <Route path="search" element={<SearchDialog />} />
+            componentsProps={{
+              Wrapper: { className: 'u-elevation-0 u-bg-transparent' },
+              BarLeft: { noCozyHome: !isMobile }
+            }}
+          />
+          <BackgroundContainer />
+          <ReloadFocus />
+          <MainView>
+            <BackupNotification />
+            <div
+              className="u-flex u-flex-column u-flex-content-start u-flex-content-stretch u-w-100 u-pos-relative u-m-auto"
+              ref={didInit ? div => setContentWrapper(div) : null}
+            >
+              <MoveModal />
+              <HeroHeader />
+              {hasError && (
+                <main className="u-flex u-flex-items-center u-flex-justify-center">
+                  <Failure errorType="initial" />
+                </main>
+              )}
+              {isFetching && (
+                <main className="u-flex u-flex-items-center u-flex-justify-center">
+                  <Spinner />
+                </main>
+              )}
+              {!isFetching && (
+                <>
+                  <SentryRoutes>
+                    <Route
+                      path="/connected"
+                      element={
+                        <Home
+                          wrapper={contentWrapper}
+                          shortcutsDirectories={shortcutsDirectories}
+                        />
+                      }
+                    >
+                      <Route path="search" element={<SearchDialog />} />
 
-                    <Route path=":konnectorSlug/*" element={<Konnector />} />
+                      <Route path=":konnectorSlug/*" element={<Konnector />} />
 
-                    <Route path="categories/*">
+                      <Route path="categories/*">
+                        <Route
+                          path=":type/:category"
+                          element={<SectionDialog />}
+                        />
+                      </Route>
+
+                      <Route path="providers" element={<StoreRedirection />} />
                       <Route
-                        path=":type/:category"
-                        element={<SectionDialog />}
+                        path="providers/:category"
+                        element={<StoreRedirection />}
                       />
                     </Route>
 
-                    <Route path="providers" element={<StoreRedirection />} />
                     <Route
-                      path="providers/:category"
-                      element={<StoreRedirection />}
+                      path="/connected/assistant/:conversationId"
+                      element={<AssistantRedirect />}
                     />
-                  </Route>
+                    <Route path="/redirect" element={<IntentRedirect />} />
 
-                  <Route
-                    path="/connected/assistant/:conversationId"
-                    element={<AssistantRedirect />}
-                  />
-                  <Route path="/redirect" element={<IntentRedirect />} />
-
-                  <Route path="*" element={<Navigate to="connected" />} />
-                </SentryRoutes>
-              </>
-            )}
-            <Sprite />
-          </div>
-          <FooterLogo />
-        </MainView>
-        {showAssistantForMobile && <AssistantMobileWrapper />}
-        {flag('home.wallpaper-personalization.enabled') && (
-          <PersonalizationWrapper />
-        )}
-        {isFlagshipApp() && <DefaultRedirectionSnackbar />}
-      </Layout>
-    </BarProvider>
+                    <Route path="*" element={<Navigate to="connected" />} />
+                  </SentryRoutes>
+                </>
+              )}
+              <Sprite />
+            </div>
+            <FooterLogo />
+          </MainView>
+          {showAssistantForMobile && <AssistantMobileWrapper />}
+          {flag('home.wallpaper-personalization.enabled') && (
+            <PersonalizationWrapper />
+          )}
+          {isFlagshipApp() && <DefaultRedirectionSnackbar />}
+        </Layout>
+      </BarProvider>
+    </WidgetsProvider>
   )
 }
 

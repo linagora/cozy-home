@@ -1,6 +1,8 @@
 import { defineConfig, mergeRsbuildConfig } from '@rsbuild/core'
 import { getRsbuildConfig } from 'rsbuild-config-cozy-app'
 
+import twakeUi from './twake-ui-local.js'
+
 const config = getRsbuildConfig({
   title: 'Twake Home',
   hasServices: true,
@@ -9,7 +11,9 @@ const config = getRsbuildConfig({
 
 const mergedConfig = mergeRsbuildConfig(config, {
   resolve: {
+    dedupe: twakeUi.shared,
     alias: {
+      ...twakeUi.aliases,
       // cozy-viewer requires the CommonJS build of react-pdf. Both builds
       // reset the pdf.js worker on load, so keep a single one or it
       // overwrites the worker set up in src/lib/pdfjsWorker.js.

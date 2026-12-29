@@ -625,5 +625,70 @@
     "dropped_over": "%{item} se ha soltado sobre %{target}.",
     "dropped": "%{item} se ha soltado.",
     "cancelled": "Movimiento cancelado. %{item} ha vuelto a su lugar."
+  },
+  "widgets": {
+    "manage": "Gestionar widgets",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Añada, quite y organice widgets en su página de inicio.",
+      "search": "Buscar widgets",
+      "builtIn": "Widgets integrados",
+      "create": "Crear",
+      "add": "Añadir",
+      "added": "Añadido",
+      "addLabel": "Añadir %{title} al inicio",
+      "removeLabel": "Quitar %{title} del inicio",
+      "close": "Cerrar",
+      "noResult": "Ningún widget coincide con su búsqueda."
+    },
+    "categories": {
+      "all": "Todos",
+      "calendar": "Calendario",
+      "communication": "Comunicación",
+      "productivity": "Productividad",
+      "organization": "Organización"
+    },
+    "items": {
+      "upcoming": {
+        "title": "Próximos eventos",
+        "description": "Hoy, lo siguiente y el mes que viene"
+      },
+      "meetings": {
+        "title": "Reuniones",
+        "description": "Únase a su próxima llamada en un clic"
+      },
+      "notes": {
+        "title": "Notas recientes",
+        "description": "Continúe donde lo dejó"
+      },
+      "quickCreate": {
+        "title": "Creación rápida",
+        "description": "Cree un evento, una nota o un documento"
+      },
+      "space": {
+        "title": "Espacios",
+        "description": "Sus espacios y sus tareas abiertas"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Sus últimos archivos"
+      },
+      "shortcuts": {
+        "title": "Accesos directos",
+        "description": "Los enlaces que más utiliza"
+      },
+      "messages": {
+        "title": "Últimos mensajes",
+        "description": "Chats sin leer y menciones"
+      },
+      "emails": {
+        "title": "Últimos correos",
+        "description": "Los mensajes más recientes de su bandeja de entrada"
+      },
+      "tasks": {
+        "title": "Tareas",
+        "description": "Sus próximas tareas y prioridades"
+      }
+    }
   }
 }

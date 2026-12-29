@@ -625,5 +625,70 @@
     "dropped_over": "%{item} è stato rilasciato su %{target}.",
     "dropped": "%{item} è stato rilasciato.",
     "cancelled": "Spostamento annullato. %{item} è tornato al suo posto."
+  },
+  "widgets": {
+    "manage": "Gestisci widget",
+    "gallery": {
+      "title": "Widget",
+      "subtitle": "Aggiungi, rimuovi e organizza i widget nella tua home.",
+      "search": "Cerca widget",
+      "builtIn": "Widget integrati",
+      "create": "Crea",
+      "add": "Aggiungi",
+      "added": "Aggiunto",
+      "addLabel": "Aggiungi %{title} alla home",
+      "removeLabel": "Rimuovi %{title} dalla home",
+      "close": "Chiudi",
+      "noResult": "Nessun widget corrisponde alla ricerca."
+    },
+    "categories": {
+      "all": "Tutti",
+      "calendar": "Calendario",
+      "communication": "Comunicazione",
+      "productivity": "Produttività",
+      "organization": "Organizzazione"
+    },
+    "items": {
+      "upcoming": {
+        "title": "Prossimi eventi",
+        "description": "Oggi, a seguire e il mese in arrivo"
+      },
+      "meetings": {
+        "title": "Riunioni",
+        "description": "Partecipa alla prossima chiamata con un clic"
+      },
+      "notes": {
+        "title": "Note recenti",
+        "description": "Riprendi da dove avevi interrotto"
+      },
+      "quickCreate": {
+        "title": "Creazione rapida",
+        "description": "Crea un evento, una nota o un documento"
+      },
+      "space": {
+        "title": "Spazi",
+        "description": "I tuoi spazi e le relative attività aperte"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "I tuoi file più recenti"
+      },
+      "shortcuts": {
+        "title": "Scorciatoie",
+        "description": "I link che usi di più"
+      },
+      "messages": {
+        "title": "Ultimi messaggi",
+        "description": "Chat non lette e menzioni"
+      },
+      "emails": {
+        "title": "Ultime email",
+        "description": "I messaggi più recenti nella posta in arrivo"
+      },
+      "tasks": {
+        "title": "Attività",
+        "description": "Le prossime attività e priorità"
+      }
+    }
   }
 }

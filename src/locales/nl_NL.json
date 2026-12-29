@@ -611,5 +611,70 @@
       "dark": "Donker thema",
       "auto": "Systeemthema"
     }
+  },
+  "widgets": {
+    "manage": "Widgets beheren",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Voeg widgets toe aan je startpagina, verwijder ze en rangschik ze.",
+      "search": "Widgets zoeken",
+      "builtIn": "Ingebouwde widgets",
+      "create": "Maken",
+      "add": "Toevoegen",
+      "added": "Toegevoegd",
+      "addLabel": "%{title} aan de startpagina toevoegen",
+      "removeLabel": "%{title} van de startpagina verwijderen",
+      "close": "Sluiten",
+      "noResult": "Geen widget komt overeen met je zoekopdracht."
+    },
+    "categories": {
+      "all": "Alle",
+      "calendar": "Agenda",
+      "communication": "Communicatie",
+      "productivity": "Productiviteit",
+      "organization": "Organisatie"
+    },
+    "items": {
+      "upcoming": {
+        "title": "Aankomende afspraken",
+        "description": "Vandaag, straks en de komende maand"
+      },
+      "meetings": {
+        "title": "Vergaderingen",
+        "description": "Neem met één klik deel aan je volgende gesprek"
+      },
+      "notes": {
+        "title": "Recente notities",
+        "description": "Ga verder waar je gebleven was"
+      },
+      "quickCreate": {
+        "title": "Snel aanmaken",
+        "description": "Maak een afspraak, notitie of document"
+      },
+      "space": {
+        "title": "Ruimtes",
+        "description": "Je ruimtes en hun openstaande taken"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Je nieuwste bestanden"
+      },
+      "shortcuts": {
+        "title": "Snelkoppelingen",
+        "description": "De links die je het meest gebruikt"
+      },
+      "messages": {
+        "title": "Laatste berichten",
+        "description": "Ongelezen chats en vermeldingen"
+      },
+      "emails": {
+        "title": "Laatste e-mails",
+        "description": "De nieuwste berichten in je inbox"
+      },
+      "tasks": {
+        "title": "Taken",
+        "description": "Je aankomende taken en prioriteiten"
+      }
+    }
   }
 }

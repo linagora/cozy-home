@@ -625,5 +625,70 @@
     "dropped_over": "%{item} wurde auf %{target} abgelegt.",
     "dropped": "%{item} wurde abgelegt.",
     "cancelled": "Verschieben abgebrochen. %{item} ist wieder an seinem Platz."
+  },
+  "widgets": {
+    "manage": "Widgets verwalten",
+    "gallery": {
+      "title": "Widgets",
+      "subtitle": "Widgets auf Ihrer Startseite hinzufügen, entfernen und anordnen.",
+      "search": "Widgets suchen",
+      "builtIn": "Integrierte Widgets",
+      "create": "Erstellen",
+      "add": "Hinzufügen",
+      "added": "Hinzugefügt",
+      "addLabel": "%{title} zur Startseite hinzufügen",
+      "removeLabel": "%{title} von der Startseite entfernen",
+      "close": "Schließen",
+      "noResult": "Kein Widget entspricht Ihrer Suche."
+    },
+    "categories": {
+      "all": "Alle",
+      "calendar": "Kalender",
+      "communication": "Kommunikation",
+      "productivity": "Produktivität",
+      "organization": "Organisation"
+    },
+    "items": {
+      "upcoming": {
+        "title": "Anstehende Termine",
+        "description": "Heute, als Nächstes und der kommende Monat"
+      },
+      "meetings": {
+        "title": "Besprechungen",
+        "description": "Mit einem Klick dem nächsten Anruf beitreten"
+      },
+      "notes": {
+        "title": "Letzte Notizen",
+        "description": "Machen Sie dort weiter, wo Sie aufgehört haben"
+      },
+      "quickCreate": {
+        "title": "Schnell erstellen",
+        "description": "Termin, Notiz oder Dokument anlegen"
+      },
+      "space": {
+        "title": "Spaces",
+        "description": "Ihre Spaces und deren offene Aufgaben"
+      },
+      "drive": {
+        "title": "Drive",
+        "description": "Ihre neuesten Dateien"
+      },
+      "shortcuts": {
+        "title": "Verknüpfungen",
+        "description": "Die Links, die Sie am häufigsten nutzen"
+      },
+      "messages": {
+        "title": "Neueste Nachrichten",
+        "description": "Ungelesene Chats und Erwähnungen"
+      },
+      "emails": {
+        "title": "Letzte E-Mails",
+        "description": "Die neuesten Nachrichten in Ihrem Posteingang"
+      },
+      "tasks": {
+        "title": "Aufgaben",
+        "description": "Ihre anstehenden Aufgaben und Prioritäten"
+      }
+    }
   }
 }
