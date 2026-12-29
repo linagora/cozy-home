@@ -87,6 +87,13 @@ export const homeSettingsConn = {
   fetchPolicy: defaultFetchPolicy
 }
 
+// A single document, that holds all the widgets of Home
+export const homeWidgetsConn = {
+  query: Q('io.cozy.home.widgets').limitBy(1),
+  as: 'io.cozy.home.widgets',
+  fetchPolicy: defaultFetchPolicy
+}
+
 export const mkHomeMagicFolderConn = () => {
   return {
     query: Q('io.cozy.files')

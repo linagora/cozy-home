@@ -14,6 +14,7 @@ declare module '@linagora/twake-mui' {
     icon?: ReactNode
     size?: WidgetSize
     onSizeChange?: (size: WidgetSize) => void
+    onResizeEnd?: (size: WidgetSize) => void
     onRemove?: () => void
     options?: ReactNode
     children?: ReactNode

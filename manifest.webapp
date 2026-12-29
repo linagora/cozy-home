@@ -25,6 +25,11 @@
       "type": "io.cozy.home.settings",
       "verbs": ["GET", "POST", "PUT"]
     },
+    "homeWidgets": {
+      "description": "Required to store the widgets that the user added to Home, with their position and size",
+      "type": "io.cozy.home.widgets",
+      "verbs": ["GET", "POST", "PUT"]
+    },
     "apps": {
       "description": "Required by the cozy-bar to display the icons of the apps",
       "type": "io.cozy.apps",

@@ -24,6 +24,9 @@ const schema = {
   jobs: {
     doctype: 'io.cozy.jobs'
   },
+  homeWidgets: {
+    doctype: 'io.cozy.home.widgets'
+  },
   bankAccounts: {
     doctype: 'io.cozy.bank.accounts',
     attributes: {},

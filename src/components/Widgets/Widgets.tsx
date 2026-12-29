@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 import { Box, Divider } from '@mui/material'
 
@@ -10,45 +10,80 @@ import {
   WidgetMoveOption,
   WidgetRemoveOption
 } from '@linagora/twake-mui'
+import type { WidgetSize } from '@linagora/twake-mui'
 import flag from 'cozy-flags'
 import { useI18n } from 'twake-i18n'
 
 import { WidgetPlaceholder } from './WidgetPlaceholder'
 import { useWidgets } from './WidgetsProvider'
-import { WIDGETS } from './registry'
+import { HomeWidget, WIDGETS } from './registry'
 
 // Four columns of the board and its three gaps
 const BOARD_WIDTH = 1045
+
+const BoardWidget = ({
+  widget,
+  size,
+  onResize,
+  onRemove
+}: {
+  widget: HomeWidget
+  size: WidgetSize
+  onResize: (size: WidgetSize) => void
+  onRemove: () => void
+}): JSX.Element => {
+  const { t } = useI18n()
+  // Only the last size is stored, not each step of the resize
+  const [resizingSize, setResizingSize] = useState<WidgetSize | null>(null)
+
+  return (
+    <Widget
+      title={t(`widgets.items.${widget.id}.title`)}
+      icon={<Icon icon={widget.icon} size={18} />}
+      size={resizingSize ?? size}
+      onSizeChange={setResizingSize}
+      onResizeEnd={newSize => {
+        // Null when the corner was pressed without resizing
+        if (resizingSize) onResize(newSize)
+        setResizingSize(null)
+      }}
+      onRemove={onRemove}
+      options={
+        <>
+          <WidgetMoveOption />
+          <Divider />
+          <WidgetRemoveOption />
+        </>
+      }
+    >
+      <WidgetPlaceholder />
+    </Widget>
+  )
+}
 
 /** The board of widgets of Home */
 export const Widgets = (): JSX.Element | null => {
   const { t } = useI18n()
   const widgets = useWidgets()
-  if (!widgets) return null
+  if (!widgets?.isLoaded) return null
 
-  const { order, setOrder, sizes, setSize, remove, openGallery } = widgets
+  const { added, setOrder, setSize, remove, openGallery } = widgets
+  // A stored widget may not exist in this version of Home
+  const order = added
+    .map(({ id }) => id)
+    .filter(id => WIDGETS.some(widget => widget.id === id))
 
   const renderWidget = (id: string): JSX.Element | null => {
     const widget = WIDGETS.find(other => other.id === id)
     if (!widget) return null
 
     return (
-      <Widget
-        title={t(`widgets.items.${id}.title`)}
-        icon={<Icon icon={widget.icon} size={18} />}
-        size={sizes[id] ?? widget.size}
-        onSizeChange={size => setSize(id, size)}
+      <BoardWidget
+        widget={widget}
+        size={added.find(other => other.id === id)?.size ?? widget.size}
+        onResize={size => setSize(id, size)}
         onRemove={() => remove(id)}
-        options={
-          <>
-            <WidgetMoveOption />
-            <Divider />
-            <WidgetRemoveOption />
-          </>
-        }
-      >
-        <WidgetPlaceholder />
-      </Widget>
+      />
     )
   }
 

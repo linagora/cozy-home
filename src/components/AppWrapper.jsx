@@ -82,6 +82,9 @@ const Inner = ({ children, lang, context }) => (
       <RealTimeQueries doctype="io.cozy.triggers" />
       <RealTimeQueries doctype="io.cozy.konnectors" />
       <RealTimeQueries doctype="io.cozy.settings" />
+      {flag('home.widgets.enabled') && (
+        <RealTimeQueries doctype="io.cozy.home.widgets" />
+      )}
       {flag('debug') ? <CozyDevtools /> : null}
     </SectionsProvider>
   </I18n>
